@@ -231,6 +231,10 @@ function info(src,slug){
   return {title,excerpt,min:Math.max(1,Math.round(rest.split(/\s+/).length/200)),body:rest};
 }
 async function listing(){
+  try{
+    const r=await fetch('posts/index.json',{cache:'no-cache'});
+    if(r.ok){const j=await r.json();if(Array.isArray(j))return j.filter(n=>typeof n==='string')}
+  }catch(e){}
   let c;try{c=JSON.parse(localStorage.getItem('posts-v2'))}catch(e){}
   if(c&&Date.now()-c.t<6e5)return c.files;
   try{

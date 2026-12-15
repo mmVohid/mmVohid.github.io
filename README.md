@@ -11,4 +11,4 @@ Vohid'ning shaxsiy sayti (GitHub Pages). Tillar: UZ / EN.
 
 Fayl `# Sarlavha` bilan boshlansin. Qo'llab-quvvatlanadi: `##` sarlavhalar, **qalin**, *kursiv*, `kod`, ``` kod bloklari, ro'yxatlar, `>` iqtibos, `---`, havolalar va rasmlar.
 
-Post ro'yxati brauzerda 10 daqiqa eslab qolinadi, yangi post biroz kechroq ko'rinishi mumkin.
+`main`'ga push qilinganda GitHub Action (`.github/workflows/posts-index.yml`) `posts/index.json` ni o'zi yangilaydi, sayt ro'yxatni shu fayldan o'qiydi. Fayl bo'lmasa yoki o'qilmasa, sayt GitHub API'ga qaytadi (u 10 daqiqa eslab qolinadi). `index.json` ni qo'lda tahrirlash shart emas.
