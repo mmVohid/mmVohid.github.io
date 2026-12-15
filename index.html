@@ -2,6 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vohid — Backend dasturchi</title>
 <meta name="claude:search" content="Vohid's personal portfolio site in Uzbek and English. A minimal black card layout showing an introduction, a bilingual blog loaded from GitHub, projects and contact links, with a language switch.">
@@ -20,11 +21,13 @@
 <meta name="twitter:title" content="Vohid — Backend dasturchi">
 <meta name="twitter:description" content="Python yordamida foydali raqamli mahsulotlar quraman.">
 <meta name="twitter:image" content="https://mmvohid.github.io/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vohid","url":"https://mmvohid.github.io/","jobTitle":"Backend developer","sameAs":["https://github.com/mmVohid","https://t.me/mmVohid"]}</script>
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23f5f5f5'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='%230a0a0a' font-family='sans-serif'%3EV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"></noscript>
 <style>
 :root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--hover:#1e1e1e;--line:#2a2a2a;--text:#f5f5f5;--muted:#a3a3a3}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +50,7 @@ h1{font-size:clamp(30px,7vw,48px);line-height:1.12;letter-spacing:-.02em;margin:
 .primary{margin-top:20px;background:var(--text);color:var(--bg);border:0;min-height:52px;width:100%}
 .primary:hover{background:#e5e5e5}
 h2{font-size:14px;font-weight:600;color:var(--muted);margin:20px 4px 0}
+h1.lbl{font-size:14px;font-weight:600;color:var(--muted);margin:20px 4px 0;letter-spacing:0;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px}
 ul.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 ul.tags li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
@@ -73,10 +77,10 @@ nav.top a:hover,nav.top a[aria-current]{color:var(--text)}
 .project p{font-size:14px}
 .post{display:block;padding:20px;transition:background .2s,transform .2s}
 .post:hover{background:var(--hover);transform:translateY(-2px)}
-.post h3{font-size:18px;line-height:1.35;margin:6px 0 4px}
+.post .t{font-size:18px;line-height:1.35;margin:6px 0 4px;color:var(--text);font-weight:700}
 .post p{font-size:14px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.badge{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:11px;font-weight:600;letter-spacing:.04em}
+.badge{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;letter-spacing:.04em}
 .skel{height:112px;background:linear-gradient(90deg,var(--card) 25%,var(--hover) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
 .state{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -94,8 +98,8 @@ nav.top a:hover,nav.top a[aria-current]{color:var(--text)}
 .article code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
 .article p code,.article li code{background:var(--bg);border-radius:6px;padding:2px 6px}
 .code{position:relative;margin:0 0 14px}
-.code pre{background:var(--bg);border-radius:12px;padding:44px 14px 14px;overflow-x:auto;font-size:13px;line-height:1.6}
-.copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600}
+.code pre{background:var(--bg);border-radius:12px;padding:56px 14px 14px;overflow-x:auto;font-size:13px;line-height:1.6}
+.copy{position:absolute;top:6px;right:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600}
 .copy:hover{background:var(--hover)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -114,16 +118,16 @@ footer{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
 <div class="wrap">
 <header>
   <a class="brand" href="#home">Vohid</a>
-  <nav class="top" aria-label="Main">
+  <nav class="top" aria-label="Asosiy menyu" data-al="navMain">
     <a href="#blog" data-t="blog">Blog</a>
-    <a href="https://t.me/mmVohid" target="_blank" rel="noopener" data-t="telegram">Send a message</a>
+    <a href="https://t.me/mmVohid" target="_blank" rel="noopener" data-t="telegram">Xabar yozish</a>
     <button class="pill" id="lang" type="button" aria-label="Switch to English">EN</button>
   </nav>
 </header>
 <main id="main" tabindex="-1">
 <div class="view" id="home">
   <section class="card hero">
-    <div class="avatar" aria-hidden="true">V<img src="https://github.com/mmVohid.png?size=192" alt="" onerror="this.remove()"></div>
+    <div class="avatar" aria-hidden="true">V<img src="https://github.com/mmVohid.png?size=192" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>
     <h1>Vohid</h1>
     <p data-t="role">Backend dasturchi</p>
     <p class="muted" data-t="bio">Python yordamida foydali raqamli mahsulotlar quraman.</p>
@@ -132,7 +136,7 @@ footer{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
       <a class="pill" href="#about" data-t="about">Men haqimda</a>
     </div>
   </section>
-  <nav class="links" aria-label="Contact">
+  <nav class="links" aria-label="Aloqa" data-al="navContact">
     <a class="pill" href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a>
     <a class="pill" href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
     <a class="pill" href="mailto:mnmbackend@gmail.com">Email</a>
@@ -145,8 +149,8 @@ footer{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
   </section>
 </div>
 <div class="view" id="about" hidden>
-  <h2 data-t="about">Men haqimda</h2>
-  <section class="card about"><p data-t="role">Backend dasturchi</p><p class="muted" data-t="bio">Python yordamida foydali raqamli mahsulotlar quraman.</p><p data-t="aboutP">Men Python'da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.</p></section>
+  <h1 class="lbl" data-t="about">Men haqimda</h1>
+  <section class="card about"><p data-t="role">Backend dasturchi</p><p class="muted" data-t="bio">Python yordamida foydali raqamli mahsulotlar quraman.</p><p data-t="aboutP">Men Python’da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.</p></section>
   <h2 data-t="work">Loyihalar</h2>
   <a class="card project" href="https://github.com/mmVohid/V-Port" target="_blank" rel="noopener"><h3>V-Port ↗</h3><p class="muted" data-t="p2">Reklamasiz va hisobsiz ochiq kodli yuklagich</p></a>
   <h2 data-t="skills">Ko‘nikmalar</h2>
@@ -155,13 +159,13 @@ footer{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
   <section class="card about"><p class="muted" data-t="contactP">Hamkorlik yoki savol bo‘lsa, yozing.</p><div class="two"><a class="pill primary" href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a><a class="pill" href="mailto:mnmbackend@gmail.com">Email</a></div></section>
 </div>
 <div class="view" id="blog" hidden>
-  <h2 data-t="blog">Blog</h2>
-  <div class="view" id="list" aria-live="polite"></div>
+  <h1 class="lbl" data-t="blog">Blog</h1>
+  <div class="view" id="list"></div>
 </div>
 <div class="view" id="post" hidden>
   <a class="pill" href="#blog" data-t="back" style="align-self:flex-start">← Orqaga</a>
-  <article class="card article" id="article" aria-live="polite"></article>
-  <nav class="pager" id="pager" aria-label="Posts"></nav>
+  <article class="card article" id="article"></article>
+  <nav class="pager" id="pager" aria-label="Postlar" data-al="navPosts"></nav>
 </div>
 </main>
 <footer>© <span id="yr"></span> Vohid</footer>
@@ -170,8 +174,8 @@ footer{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
 <script>
 const REPO='mmVohid/mmVohid.github.io';
 const T={
-uz:{title:"Vohid — Backend dasturchi",desc:"Vohid: Backend dasturchi. Python.",skip:"Asosiy qismga o‘tish",role:"Backend dasturchi",bio:"Python yordamida foydali raqamli mahsulotlar quraman.",aboutP:"Men Python'da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.",blog:"Blog",channel:"Kanal",read:"Blogni o‘qish",about:"Men haqimda",work:"Loyihalar",p2:"Reklamasiz va hisobsiz ochiq kodli yuklagich",skills:"Ko‘nikmalar",contact:"Aloqa",contactP:"Hamkorlik yoki savol bo‘lsa, yozing.",back:"← Orqaga",latest:"Yangi postlar",all:"Barcha postlar",min:"daqiqa o‘qish",copyLink:"Havolani nusxalash",copied:"Nusxalandi ✓",shareTg:"Telegram’da ulashish",codeCopy:"Nusxa",newer:"← Yangiroq",older:"Eskiroq →",retry:"Qayta urinish",notFound:"Post topilmadi.",empty:"Hozircha post yo‘q.",error:"Postlarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring."},
-en:{title:"Vohid — Backend developer",desc:"Vohid: Backend developer. Python.",skip:"Skip to content",role:"Backend developer",bio:"I build useful digital products with Python.",aboutP:"I write backend code in Python and build tools that make everyday work easier. This is where I share what I learn and build.",blog:"Blog",channel:"Channel",read:"Read the blog",about:"About me",work:"Projects",p2:"An open-source downloader with no ads and no accounts",skills:"Skills",contact:"Contact",contactP:"Got a question or want to work together? Get in touch.",back:"← Back",latest:"Latest posts",all:"All posts",min:"min read",copyLink:"Copy link",copied:"Copied ✓",shareTg:"Share on Telegram",codeCopy:"Copy",newer:"← Newer",older:"Older →",retry:"Try again",notFound:"Post not found.",empty:"No posts yet.",error:"Couldn’t load posts. Try again in a moment."}
+uz:{title:"Vohid — Backend dasturchi",desc:"Vohid: Backend dasturchi. Python.",skip:"Asosiy qismga o‘tish",role:"Backend dasturchi",bio:"Python yordamida foydali raqamli mahsulotlar quraman.",aboutP:"Men Python’da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.",blog:"Blog",channel:"Kanal",read:"Blogni o‘qish",about:"Men haqimda",work:"Loyihalar",p2:"Reklamasiz va hisobsiz ochiq kodli yuklagich",skills:"Ko‘nikmalar",contact:"Aloqa",contactP:"Hamkorlik yoki savol bo‘lsa, yozing.",telegram:"Xabar yozish",navMain:"Asosiy menyu",navContact:"Aloqa",navPosts:"Postlar",back:"← Orqaga",latest:"Yangi postlar",all:"Barcha postlar",min:"daqiqa o‘qish",copyLink:"Havolani nusxalash",copied:"Nusxalandi ✓",shareTg:"Telegram’da ulashish",codeCopy:"Nusxa",newer:"← Yangiroq",older:"Eskiroq →",retry:"Qayta urinish",notFound:"Post topilmadi.",empty:"Hozircha post yo‘q.",error:"Postlarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring."},
+en:{title:"Vohid — Backend developer",desc:"Vohid: Backend developer. Python.",skip:"Skip to content",role:"Backend developer",bio:"I build useful digital products with Python.",aboutP:"I write backend code in Python and build tools that make everyday work easier. This is where I share what I learn and build.",blog:"Blog",channel:"Channel",read:"Read the blog",about:"About me",work:"Projects",p2:"An open-source downloader with no ads and no accounts",skills:"Skills",contact:"Contact",contactP:"Got a question or want to work together? Get in touch.",telegram:"Send a message",navMain:"Main",navContact:"Contact",navPosts:"Posts",back:"← Back",latest:"Latest posts",all:"All posts",min:"min read",copyLink:"Copy link",copied:"Copied ✓",shareTg:"Share on Telegram",codeCopy:"Copy",newer:"← Newer",older:"Older →",retry:"Try again",notFound:"Post not found.",empty:"No posts yet.",error:"Couldn’t load posts. Try again in a moment."}
 };
 const $=id=>document.getElementById(id);
 const FILE=/^(\d{4}-\d{2}-\d{2})-(.+?)(?:\.(uz|en))?\.md$/;
@@ -248,16 +252,18 @@ async function build(){
     try{const r=await fetch('posts/'+encodeURIComponent(n));if(!r.ok)return;src=await r.text()}catch(e){return}
     (groups[m[1]+'-'+m[2]]=groups[m[1]+'-'+m[2]]||{id:m[1]+'-'+m[2],date:m[1],v:{}}).v[l]=info(src,m[2]);
   }));
-  return Object.values(groups).sort((a,b)=>b.id.localeCompare(a.id));
+  const out=Object.values(groups).sort((a,b)=>b.id.localeCompare(a.id));
+  if(names.length&&!out.length)throw 0;
+  return out;
 }
 function load(){
   if(posts)return Promise.resolve(posts);
   return loading||(loading=build().then(p=>posts=p).finally(()=>loading=null));
 }
 const pick=p=>{const l=p.v[lang]?lang:other(lang);return {l,v:p.v[l],fb:l!==lang}};
-function card(p){
+function card(p,lvl){
   const {l,v,fb}=pick(p);
-  return '<a class="card post" href="#post-'+encodeURIComponent(p.id)+'"><div class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time><span>· '+v.min+' '+T[lang].min+'</span>'+(fb?'<span class="badge">'+l.toUpperCase()+'</span>':'')+'</div><h3>'+esc(v.title)+'</h3>'+(v.excerpt?'<p class="muted">'+esc(v.excerpt)+'</p>':'')+'</a>';
+  return '<a class="card post"'+(fb?' lang="'+l+'"':'')+' href="#post-'+encodeURIComponent(p.id)+'"><div class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time><span>· '+v.min+' '+T[lang].min+'</span>'+(fb?'<span class="badge">'+l.toUpperCase()+'</span>':'')+'</div><h'+lvl+' class="t">'+esc(v.title)+'</h'+lvl+'>'+(v.excerpt?'<p class="muted">'+esc(v.excerpt)+'</p>':'')+'</a>';
 }
 const note=k=>'<section class="card muted state"><p>'+T[lang][k]+'</p></section>';
 const failed=()=>'<section class="card muted state"><p>'+T[lang].error+'</p><button class="pill" type="button" data-retry>'+T[lang].retry+'</button></section>';
@@ -274,7 +280,8 @@ async function route(noFocus){
   const mine=++turn;
   ['home','about','blog','post'].forEach(v=>$(v).hidden=v!==view);
   document.querySelectorAll('nav.top a[href="#blog"]').forEach(a=>view==='blog'||view==='post'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  setMeta(T[lang].title,T[lang].desc);
+  const vt={about:T[lang].about,blog:T[lang].blog}[view];
+  setMeta(vt?vt+' — Vohid':T[lang].title,T[lang].desc);
   if(!noFocus)$('main').focus({preventScroll:true});
   if(view==='about')return;
   if(view==='home'){
@@ -282,7 +289,7 @@ async function route(noFocus){
       const all=await load();
       if(mine!==turn)return;
       $('latest').hidden=!all.length;
-      $('latestList').innerHTML=all.slice(0,2).map(card).join('');
+      $('latestList').innerHTML=all.slice(0,2).map(p=>card(p,3)).join('');
     }catch(e){if(mine===turn)$('latest').hidden=true}
     return;
   }
@@ -292,7 +299,7 @@ async function route(noFocus){
     const all=await load();
     if(mine!==turn)return;
     if(view==='blog'){
-      box.innerHTML=all.length?all.map(card).join(''):note('empty');
+      box.innerHTML=all.length?all.map(p=>card(p,2)).join(''):note('empty');
       return;
     }
     let id=h.slice(5);try{id=decodeURIComponent(id)}catch(e){}
@@ -300,6 +307,7 @@ async function route(noFocus){
     if(i<0){box.innerHTML='<p class="muted">'+T[lang].notFound+'</p>';return}
     const p=all[i],{l,v}=pick(p);
     const url=location.href;
+    if(l!==lang)box.lang=l;else box.removeAttribute('lang');
     box.innerHTML='<div class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time><span>· '+v.min+' '+T[lang].min+'</span>'+(l!==lang?'<span class="badge">'+l.toUpperCase()+'</span>':'')+'</div><h1>'+esc(v.title)+'</h1>'+md(v.body)+
       '<div class="actions"><button class="pill" type="button" data-link>'+T[lang].copyLink+'</button><a class="pill" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(v.title)+'">'+T[lang].shareTg+'</a></div>';
     const nw=all[i-1],od=all[i+1];
@@ -311,6 +319,7 @@ function show(l){
   lang=l;
   document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
+  document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.al]));
   $('lang').textContent=l==='uz'?'EN':'UZ';
   $('lang').setAttribute('aria-label',l==='uz'?'Switch to English':'O‘zbekchaga o‘tish');
 }
