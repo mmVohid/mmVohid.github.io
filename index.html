@@ -4,40 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vohid — Backend dasturchi</title>
-<meta name="claude:search" content="Vohid's personal portfolio site in Uzbek and English. A minimal black card layout showing an introduction, a blog loaded from GitHub, projects and contact links, with a language switch.">
+<meta name="claude:search" content="Vohid's personal portfolio site in Uzbek and English. A minimal black card layout showing an introduction, a bilingual blog loaded from GitHub, projects and contact links, with a language switch.">
 <meta name="description" content="Vohid: Backend dasturchi. Python.">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23f5f5f5'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='%230a0a0a' font-family='sans-serif'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--hover:#1e1e1e;--line:#2a2a2a;--text:#f5f5f5;--muted:#a3a3a3}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:12px}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;z-index:10}
+.skip:focus{top:12px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
-.pill{min-height:44px;min-width:56px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.pill{min-height:44px;min-width:56px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;transition:background .2s}
+.pill:hover{background:var(--hover)}
 .card{background:var(--card);border-radius:24px;padding:24px}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:700}
 h1{font-size:clamp(30px,7vw,48px);line-height:1.12;letter-spacing:-.02em;margin:20px 0 12px}
 .muted{color:var(--muted)}
 .primary{margin-top:20px;background:var(--text);color:var(--bg);border:0;min-height:52px;width:100%}
+.primary:hover{background:#e5e5e5}
 h2{font-size:14px;font-weight:600;color:var(--muted);margin:20px 4px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px}
-.project{min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:20px;transition:background .2s,transform .2s}
-.project:hover{background:var(--hover);transform:translateY(-2px)}
-.project h3{font-size:18px;line-height:1.3;margin-bottom:6px}
-.project p{font-size:14px;color:var(--muted)}
-ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+ul.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+ul.tags li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
 .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .links a{background:var(--card);min-height:48px;border:0;padding:0 8px}
 .links a:hover{background:var(--hover)}
 .mail{text-align:center;font-size:14px;color:var(--muted);overflow-wrap:anywhere;user-select:all}
 nav.top{display:flex;gap:4px;align-items:center}
 nav.top a{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:14px;color:var(--muted)}
-nav.top a[aria-current]{color:var(--text)}
+nav.top a:hover,nav.top a[aria-current]{color:var(--text)}
 .brand{min-height:44px;display:inline-flex;align-items:center}
 .view{display:flex;flex-direction:column;gap:12px}
 [hidden]{display:none!important}
@@ -47,24 +52,51 @@ nav.top a[aria-current]{color:var(--text)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
 .two .primary{margin:0;min-height:48px;padding:0 8px}
 .two a:not(.primary){min-height:48px}
-.post{display:block;padding:20px}
-.post:hover{background:var(--hover)}
-.post time,.article time{font-size:13px;color:var(--muted)}
-.post h3{font-size:18px;line-height:1.35;margin-top:4px}
-.article h1{font-size:clamp(26px,6vw,36px);margin:6px 0 16px}
-.article h2{color:var(--text);font-size:20px;margin:24px 0 8px}
-.article h3{margin:20px 0 8px}
-.article p,.article ul.md{margin:0 0 14px}
-.article ul.md{display:block;list-style:disc;padding-left:20px}
-.article ul.md li{border:0;padding:0;border-radius:0;font-size:16px}
-.article a{text-decoration:underline}
-.article pre{background:var(--bg);border-radius:12px;padding:14px;overflow-x:auto;margin:0 0 14px;font-size:13px}
-.article code{font-family:ui-monospace,monospace;font-size:.9em}
-.article img{max-width:100%;border-radius:12px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.about p+p{margin-top:12px}
+.project{display:block;padding:20px;transition:background .2s,transform .2s}
+.project:hover{background:var(--hover);transform:translateY(-2px)}
+.project h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+.project p{font-size:14px}
+.post{display:block;padding:20px;transition:background .2s,transform .2s}
+.post:hover{background:var(--hover);transform:translateY(-2px)}
+.post h3{font-size:18px;line-height:1.35;margin:6px 0 4px}
+.post p{font-size:14px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.badge{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:11px;font-weight:600;letter-spacing:.04em}
+.skel{height:112px;background:linear-gradient(90deg,var(--card) 25%,var(--hover) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.state{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.state .pill{background:var(--text);color:var(--bg);border:0}
+.article h1{font-size:clamp(26px,6vw,36px);margin:8px 0 20px}
+.article h2{color:var(--text);font-size:20px;margin:28px 0 8px}
+.article h3{font-size:17px;margin:20px 0 8px}
+.article p,.article ul.md,.article ol.md,.article blockquote{margin:0 0 14px}
+.article ul.md,.article ol.md{padding-left:22px}
+.article li{margin-bottom:4px}
+.article a:not(.pill){text-decoration:underline;text-underline-offset:3px}
+.article blockquote{border-left:3px solid var(--line);padding:2px 0 2px 16px;color:var(--muted)}
+.article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.article img{max-width:100%;height:auto;border-radius:12px;margin:4px 0 14px}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.article p code,.article li code{background:var(--bg);border-radius:6px;padding:2px 6px}
+.code{position:relative;margin:0 0 14px}
+.code pre{background:var(--bg);border-radius:12px;padding:44px 14px 14px;overflow-x:auto;font-size:13px;line-height:1.6}
+.copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600}
+.copy:hover{background:var(--hover)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pager a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;transition:background .2s}
+.pager a:hover{background:var(--hover)}
+.pager a:only-child{grid-column:1/-1}
+.pager .next{text-align:right}
+.pager small{font-size:12px;color:var(--muted)}
+.pager strong{font-size:15px;line-height:1.35}
+footer{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-t="skip">Asosiy qismga o‘tish</a>
 <div class="wrap">
 <header>
   <a class="brand" href="#home">Vohid</a>
@@ -74,7 +106,7 @@ nav.top a[aria-current]{color:var(--text)}
     <button class="pill" id="lang" type="button" aria-label="Switch to English">EN</button>
   </nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <div class="view" id="home">
   <section class="card hero">
     <div class="avatar" aria-hidden="true">V<img src="https://github.com/mmVohid.png?size=192" alt="" onerror="this.remove()"></div>
@@ -92,14 +124,21 @@ nav.top a[aria-current]{color:var(--text)}
     <a class="pill" href="mailto:mnmbackend@gmail.com">Email</a>
   </nav>
   <p class="mail">mnmbackend@gmail.com</p>
+  <section class="view" id="latest" hidden>
+    <h2 data-t="latest">Yangi postlar</h2>
+    <div class="view" id="latestList"></div>
+    <a class="pill" href="#blog" data-t="all" style="align-self:flex-start">Barcha postlar</a>
+  </section>
 </div>
 <div class="view" id="about" hidden>
   <h2 data-t="about">Men haqimda</h2>
-  <section class="card"><p data-t="role">Backend dasturchi</p><p class="muted" data-t="bio">Python yordamida foydali raqamli mahsulotlar quraman.</p></section>
+  <section class="card about"><p data-t="role">Backend dasturchi</p><p class="muted" data-t="bio">Python yordamida foydali raqamli mahsulotlar quraman.</p><p data-t="aboutP">Men Python'da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.</p></section>
   <h2 data-t="work">Loyihalar</h2>
-  <a class="card post" href="https://github.com/mmVohid/devops" target="_blank" rel="noopener"><h3>Vohid TOOLKIT ↗</h3><p class="muted" data-t="p2">Windows administratorlari uchun vositalar to‘plami</p></a>
+  <a class="card project" href="https://github.com/mmVohid/devops" target="_blank" rel="noopener"><h3>Vohid TOOLKIT ↗</h3><p class="muted" data-t="p2">Windows administratorlari uchun vositalar to‘plami</p></a>
   <h2 data-t="skills">Ko‘nikmalar</h2>
-  <section class="card"><ul><li>Python</li></ul></section>
+  <section class="card"><ul class="tags"><li>Python</li><li>Backend</li><li>DevOps</li><li>Batch scripting</li><li>Git &amp; GitHub</li></ul></section>
+  <h2 data-t="contact">Aloqa</h2>
+  <section class="card about"><p class="muted" data-t="contactP">Hamkorlik yoki savol bo‘lsa, yozing.</p><div class="two"><a class="pill primary" href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a><a class="pill" href="mailto:mnmbackend@gmail.com">Email</a></div></section>
 </div>
 <div class="view" id="blog" hidden>
   <h2 data-t="blog">Blog</h2>
@@ -107,101 +146,178 @@ nav.top a[aria-current]{color:var(--text)}
 </div>
 <div class="view" id="post" hidden>
   <a class="pill" href="#blog" data-t="back" style="align-self:flex-start">← Orqaga</a>
-  <article class="card article" id="article"></article>
+  <article class="card article" id="article" aria-live="polite"></article>
+  <nav class="pager" id="pager" aria-label="Posts"></nav>
 </div>
 </main>
+<footer>© <span id="yr"></span> Vohid</footer>
 </div>
+<noscript><p style="text-align:center;padding:24px">JavaScript kerak / JavaScript is required.</p></noscript>
 <script>
 const REPO='mmVohid/mmVohid.github.io';
 const T={
-uz:{title:"Vohid — Backend dasturchi",role:"Backend dasturchi",bio:"Python yordamida foydali raqamli mahsulotlar quraman.",blog:"Blog",channel:"Kanal",read:"Blogni o‘qish",about:"Men haqimda",work:"Loyihalar",p2:"Windows administratorlari uchun vositalar to‘plami",skills:"Ko‘nikmalar",back:"← Orqaga",loading:"Yuklanmoqda…",empty:"Hozircha post yo‘q.",error:"Postlarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring."},
-en:{title:"Vohid — Backend developer",role:"Backend developer",bio:"I build useful digital products with Python.",blog:"Blog",channel:"Channel",read:"Read the blog",about:"About me",work:"Projects",p2:"A toolkit for Windows administrators",skills:"Skills",back:"← Back",loading:"Loading…",empty:"No posts yet.",error:"Couldn’t load posts. Try again in a moment."}
+uz:{title:"Vohid — Backend dasturchi",desc:"Vohid: Backend dasturchi. Python.",skip:"Asosiy qismga o‘tish",role:"Backend dasturchi",bio:"Python yordamida foydali raqamli mahsulotlar quraman.",aboutP:"Men Python'da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.",blog:"Blog",channel:"Kanal",read:"Blogni o‘qish",about:"Men haqimda",work:"Loyihalar",p2:"Windows administratorlari uchun vositalar to‘plami",skills:"Ko‘nikmalar",contact:"Aloqa",contactP:"Hamkorlik yoki savol bo‘lsa, yozing.",back:"← Orqaga",latest:"Yangi postlar",all:"Barcha postlar",min:"daqiqa o‘qish",copyLink:"Havolani nusxalash",copied:"Nusxalandi ✓",shareTg:"Telegram’da ulashish",codeCopy:"Nusxa",newer:"← Yangiroq",older:"Eskiroq →",retry:"Qayta urinish",notFound:"Post topilmadi.",empty:"Hozircha post yo‘q.",error:"Postlarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring."},
+en:{title:"Vohid — Backend developer",desc:"Vohid: Backend developer. Python.",skip:"Skip to content",role:"Backend developer",bio:"I build useful digital products with Python.",aboutP:"I write backend code in Python and build tools that make everyday work easier. This is where I share what I learn and build.",blog:"Blog",channel:"Channel",read:"Read the blog",about:"About me",work:"Projects",p2:"A toolkit for Windows administrators",skills:"Skills",contact:"Contact",contactP:"Got a question or want to work together? Get in touch.",back:"← Back",latest:"Latest posts",all:"All posts",min:"min read",copyLink:"Copy link",copied:"Copied ✓",shareTg:"Share on Telegram",codeCopy:"Copy",newer:"← Newer",older:"Older →",retry:"Try again",notFound:"Post not found.",empty:"No posts yet.",error:"Couldn’t load posts. Try again in a moment."}
 };
 const $=id=>document.getElementById(id);
-let lang='uz',posts=null;
-const cache={};
+const FILE=/^(\d{4}-\d{2}-\d{2})-(.+?)(?:\.(uz|en))?\.md$/;
+let lang='uz',posts=null,loading=null,turn=0;
+const other=l=>l==='uz'?'en':'uz';
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+function fmt(d){const [y,m,day]=d.split('-').map(Number);if(lang==='uz')return day+' '+MON[m-1]+', '+y;try{return new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(d))}catch(e){return d}}
+
+/* ---- Markdown ---- */
 function inline(s){
   const code=[];
   s=esc(s).replace(/`([^`]+)`/g,(m,c)=>'\u0000'+(code.push(c)-1)+'\u0000');
-  s=s.replace(/!\[([^\]]*)\]\((https:[^)\s]+)\)/g,'<img src="$2" alt="$1">')
+  s=s.replace(/!\[([^\]]*)\]\((https:[^)\s]+|[\w./-]+)\)/g,'<img src="$2" alt="$1" loading="lazy">')
      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
      .replace(/\*([^*]+)\*/g,'<em>$1</em>');
   return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>'<code>'+code[i]+'</code>');
 }
+function blocks(text){
+  const out=[];let para=[],list=null,quote=[];
+  const fp=()=>{if(para.length){out.push('<p>'+para.map(inline).join('<br>')+'</p>');para=[]}};
+  const fl=()=>{if(list){out.push('<'+list.t+' class="md">'+list.i.map(x=>'<li>'+inline(x)+'</li>').join('')+'</'+list.t+'>');list=null}};
+  const fq=()=>{if(quote.length){out.push('<blockquote>'+quote.map(inline).join('<br>')+'</blockquote>');quote=[]}};
+  const flush=()=>{fp();fl();fq()};
+  for(const line of text.split('\n')){
+    let m;
+    if(!line.trim()){flush();continue}
+    if(m=line.match(/^(#{1,3})\s+(.*)/)){flush();const n=Math.max(2,m[1].length);out.push('<h'+n+'>'+inline(m[2])+'</h'+n+'>')}
+    else if(/^(-{3,}|\*{3,})\s*$/.test(line)){flush();out.push('<hr>')}
+    else if(m=line.match(/^>\s?(.*)/)){fp();fl();quote.push(m[1])}
+    else if(m=line.match(/^[-*]\s+(.*)/)){fp();fq();if(list&&list.t!=='ul')fl();(list=list||{t:'ul',i:[]}).i.push(m[1])}
+    else if(m=line.match(/^\d+\.\s+(.*)/)){fp();fq();if(list&&list.t!=='ol')fl();(list=list||{t:'ol',i:[]}).i.push(m[1])}
+    else{fl();fq();para.push(line)}
+  }
+  flush();return out.join('');
+}
 function md(src){
-  return src.replace(/\r/g,'').split(/^```[^\n]*$/m).map((part,i)=>{
-    if(i%2)return '<pre><code>'+esc(part.trim())+'</code></pre>';
-    return part.split(/\n{2,}/).map(block=>{
-      let out='',para=[],items=[];
-      const flush=()=>{if(para.length)out+='<p>'+para.map(inline).join('<br>')+'</p>';if(items.length)out+='<ul class="md">'+items.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>';para=[];items=[]};
-      for(const line of block.split('\n')){
-        let m;
-        if(m=line.match(/^(#{1,3})\s+(.*)/)){flush();const n=Math.max(2,m[1].length);out+='<h'+n+'>'+inline(m[2])+'</h'+n+'>'}
-        else if(m=line.match(/^[-*]\s+(.*)/)){if(para.length)flush();items.push(m[1])}
-        else if(line.trim()){if(items.length)flush();para.push(line)}
-      }
-      flush();return out;
-    }).join('');
-  }).join('');
+  return src.replace(/\r/g,'').split(/^```[^\n]*$/m).map((part,i)=>
+    i%2?'<div class="code"><button class="copy" type="button" data-code>'+T[lang].codeCopy+'</button><pre><code>'+esc(part.replace(/^\n+|\s+$/g,''))+'</code></pre></div>':blocks(part)
+  ).join('');
 }
-function meta(file){
-  const m=file.name.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/);
-  const slug=file.name.slice(0,-3);
-  const title=(m?m[2]:slug).replace(/-/g,' ');
-  return {slug,date:m?m[1]:'',title:title.charAt(0).toUpperCase()+title.slice(1),url:file.download_url};
+
+/* ---- Posts (GitHub: posts/YYYY-MM-DD-slug.md, posts/YYYY-MM-DD-slug.en.md) ---- */
+function info(src,slug){
+  const body=src.replace(/\r/g,'');
+  const h=body.match(/^#\s+(.+)$/m);
+  const title=h?h[1].trim():slug.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
+  const rest=body.replace(/^#\s+.+$/m,'').trim();
+  const para=rest.split(/\n{2,}/).find(b=>!/^(#|```|[-*>]|\d+\.|!\[|---)/.test(b.trim()))||'';
+  const plain=para.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[`*_>#]/g,'').replace(/\s+/g,' ').trim();
+  const excerpt=plain.length>140?plain.slice(0,137).replace(/\s+\S*$/,'')+'…':plain;
+  return {title,excerpt,min:Math.max(1,Math.round(rest.split(/\s+/).length/200)),body:rest};
 }
-async function text(p){
-  if(!(p.slug in cache)){const r=await fetch(p.url);if(!r.ok)throw 0;cache[p.slug]=await r.text()}
-  return cache[p.slug];
+async function listing(){
+  let c;try{c=JSON.parse(localStorage.getItem('posts-v2'))}catch(e){}
+  if(c&&Date.now()-c.t<6e5)return c.files;
+  try{
+    const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/posts');
+    let files;
+    if(r.status===404)files=[];
+    else if(r.ok)files=(await r.json()).map(f=>f.name);
+    else throw 0;
+    try{localStorage.setItem('posts-v2',JSON.stringify({t:Date.now(),files}))}catch(e){}
+    return files;
+  }catch(e){if(c)return c.files;throw e}
 }
-async function load(){
-  if(posts)return posts;
-  const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/posts');
-  if(r.status===404)return posts=[];
-  if(!r.ok)throw 0;
-  const list=(await r.json()).filter(f=>f.name.endsWith('.md')).map(meta).sort((a,b)=>b.slug.localeCompare(a.slug));
-  await Promise.all(list.map(async p=>{try{const h=(await text(p)).match(/^#\s+(.+)$/m);if(h)p.title=h[1].trim()}catch(e){}}));
-  return posts=list;
+async function build(){
+  const names=(await listing()).filter(n=>FILE.test(n));
+  const groups={};
+  await Promise.all(names.map(async n=>{
+    const m=n.match(FILE),l=m[3]||'uz';
+    let src;
+    try{const r=await fetch('posts/'+encodeURIComponent(n));if(!r.ok)return;src=await r.text()}catch(e){return}
+    (groups[m[1]+'-'+m[2]]=groups[m[1]+'-'+m[2]]||{id:m[1]+'-'+m[2],date:m[1],v:{}}).v[l]=info(src,m[2]);
+  }));
+  return Object.values(groups).sort((a,b)=>b.id.localeCompare(a.id));
 }
-const note=k=>'<section class="card muted">'+T[lang][k]+'</section>';
-let turn=0;
-async function route(){
+function load(){
+  if(posts)return Promise.resolve(posts);
+  return loading||(loading=build().then(p=>posts=p).finally(()=>loading=null));
+}
+const pick=p=>{const l=p.v[lang]?lang:other(lang);return {l,v:p.v[l],fb:l!==lang}};
+function card(p){
+  const {l,v,fb}=pick(p);
+  return '<a class="card post" href="#post-'+encodeURIComponent(p.id)+'"><div class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time><span>· '+v.min+' '+T[lang].min+'</span>'+(fb?'<span class="badge">'+l.toUpperCase()+'</span>':'')+'</div><h3>'+esc(v.title)+'</h3>'+(v.excerpt?'<p class="muted">'+esc(v.excerpt)+'</p>':'')+'</a>';
+}
+const note=k=>'<section class="card muted state"><p>'+T[lang][k]+'</p></section>';
+const failed=()=>'<section class="card muted state"><p>'+T[lang].error+'</p><button class="pill" type="button" data-retry>'+T[lang].retry+'</button></section>';
+const skel=n=>'<div class="card skel" aria-hidden="true"></div>'.repeat(n);
+
+/* ---- SEO helpers ---- */
+const descEl=document.querySelector('meta[name=description]');
+function setMeta(title,desc){document.title=title;descEl.setAttribute('content',desc)}
+
+/* ---- Router ---- */
+async function route(noFocus){
   const h=location.hash.slice(1)||'home';
   const view=h.startsWith('post-')?'post':(['about','blog'].includes(h)?h:'home');
   const mine=++turn;
   ['home','about','blog','post'].forEach(v=>$(v).hidden=v!==view);
   document.querySelectorAll('nav.top a[href="#blog"]').forEach(a=>view==='blog'||view==='post'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(view!=='blog'&&view!=='post')return;
+  setMeta(T[lang].title,T[lang].desc);
+  if(!noFocus)$('main').focus({preventScroll:true});
+  if(view==='about')return;
+  if(view==='home'){
+    try{
+      const all=await load();
+      if(mine!==turn)return;
+      $('latest').hidden=!all.length;
+      $('latestList').innerHTML=all.slice(0,2).map(card).join('');
+    }catch(e){if(mine===turn)$('latest').hidden=true}
+    return;
+  }
   const box=view==='blog'?$('list'):$('article');
-  box.innerHTML=view==='blog'?note('loading'):T[lang].loading;
+  if(view==='blog')box.innerHTML=skel(3);else{box.innerHTML=skel(1);$('pager').innerHTML=''}
   try{
     const all=await load();
+    if(mine!==turn)return;
     if(view==='blog'){
-      if(mine!==turn)return;
-      box.innerHTML=all.length?all.map(p=>'<a class="card post" href="#post-'+encodeURIComponent(p.slug)+'"><time>'+p.date+'</time><h3>'+esc(p.title)+'</h3></a>').join(''):note('empty');
-    }else{
-      const p=all.find(x=>encodeURIComponent(x.slug)===h.slice(5));
-      if(!p){if(mine===turn)box.textContent=T[lang].empty;return}
-      const src=await text(p);
-      if(mine!==turn)return;
-      box.innerHTML='<time>'+p.date+'</time><h1>'+esc(p.title)+'</h1>'+md(src.replace(/^#\s+.+$/m,''));
+      box.innerHTML=all.length?all.map(card).join(''):note('empty');
+      return;
     }
-  }catch(e){if(mine===turn)box.innerHTML=view==='blog'?note('error'):T[lang].error}
+    let id=h.slice(5);try{id=decodeURIComponent(id)}catch(e){}
+    const i=all.findIndex(x=>x.id===id);
+    if(i<0){box.innerHTML='<p class="muted">'+T[lang].notFound+'</p>';return}
+    const p=all[i],{l,v}=pick(p);
+    const url=location.href;
+    box.innerHTML='<div class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time><span>· '+v.min+' '+T[lang].min+'</span>'+(l!==lang?'<span class="badge">'+l.toUpperCase()+'</span>':'')+'</div><h1>'+esc(v.title)+'</h1>'+md(v.body)+
+      '<div class="actions"><button class="pill" type="button" data-link>'+T[lang].copyLink+'</button><a class="pill" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(v.title)+'">'+T[lang].shareTg+'</a></div>';
+    const nw=all[i-1],od=all[i+1];
+    $('pager').innerHTML=(nw?'<a class="card" href="#post-'+encodeURIComponent(nw.id)+'"><small>'+T[lang].newer+'</small><strong>'+esc(pick(nw).v.title)+'</strong></a>':'')+(od?'<a class="card next" href="#post-'+encodeURIComponent(od.id)+'"><small>'+T[lang].older+'</small><strong>'+esc(pick(od).v.title)+'</strong></a>':'');
+    setMeta(v.title+' — Vohid',v.excerpt||T[lang].desc);
+  }catch(e){if(mine===turn)box.innerHTML=failed()}
 }
 function show(l){
   lang=l;
   document.documentElement.lang=l;
-  document.title=T[l].title;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
   $('lang').textContent=l==='uz'?'EN':'UZ';
   $('lang').setAttribute('aria-label',l==='uz'?'Switch to English':'O‘zbekchaga o‘tish');
 }
-$('lang').addEventListener('click',()=>{show(lang==='uz'?'en':'uz');try{localStorage.setItem('lang',lang)}catch(e){}route()});
+async function copy(btn,text,label){
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();
+  }
+  btn.textContent=T[lang].copied;setTimeout(()=>btn.textContent=label,1600);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-code'))copy(b,b.nextElementSibling.textContent,T[lang].codeCopy);
+  else if(b.hasAttribute('data-link'))copy(b,location.href,T[lang].copyLink);
+  else if(b.hasAttribute('data-retry')){posts=null;try{localStorage.removeItem('posts-v2')}catch(_){}route()}
+});
+$('lang').addEventListener('click',()=>{show(other(lang));try{localStorage.setItem('lang',lang)}catch(e){}route(true)});
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-try{if(localStorage.getItem('lang')==='en')show('en')}catch(e){}
-route();
+$('yr').textContent=new Date().getFullYear();
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+show(saved||((navigator.language||'').toLowerCase().startsWith('en')?'en':'uz'));
+route(true);
 </script>
 </body>
 </html>
