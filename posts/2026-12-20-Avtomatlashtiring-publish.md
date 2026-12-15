@@ -1,3 +1,0 @@
-Hech qachon qo'lda 6 daqiqa qilish mumkin bo'lgan ishni qo'lda qilmang.
-
-O'rniga 5 soat sarflab, uni avtomatlashtirish uchun kod yozing.
