@@ -2,15 +2,15 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>mmVohid</title>
-  <meta name="description" content="Backend va Android dasturchi" />
+  <meta name="description" content="Backend dasturchi" />
   <link rel="canonical" href="https://mmvohid.github.io/" />
   <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="mmVohid — Backend qaydlar" />
-  <meta property="og:description" content="Backend va Android dasturchi" />
+  <meta property="og:description" content="Backend dasturchi" />
   <meta property="og:url" content="https://mmvohid.github.io/" />
   <meta property="og:image" content="https://mmvohid.github.io/og-image.png" />
 
@@ -55,6 +55,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       line-height: 1.6;
+      overflow-x: clip;
     }
 
     :focus-visible {
@@ -72,16 +73,19 @@
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       background: var(--nav-bg);
       border-bottom: 1px solid var(--hairline);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
 
     .nav-inner {
       max-width: 820px;
       margin: 0 auto;
-      padding: 0 22px;
-      height: 52px;
+      padding: 0 clamp(14px, 3vw, 22px);
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .brand {
@@ -90,18 +94,27 @@
       letter-spacing: -0.01em;
       color: var(--text);
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: clamp(10px, 2.2vw, 18px);
       font-size: 13px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+
+    .nav-links::-webkit-scrollbar { display: none; }
 
     .nav-links a {
       color: var(--secondary);
       text-decoration: none;
+      white-space: nowrap;
+      padding: 6px 2px;
       transition: color 0.15s ease;
     }
 
@@ -113,9 +126,12 @@
       background: transparent;
       color: var(--text);
       font-size: 12px;
-      padding: 5px 11px;
+      padding: 6px 12px;
+      min-height: 34px;
       border-radius: 980px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.15s ease;
     }
 
@@ -124,21 +140,21 @@
     .wrap {
       max-width: 820px;
       margin: 0 auto;
-      padding: 0 22px;
-      min-height: calc(100vh - 52px);
+      padding: 0 clamp(14px, 3vw, 22px) env(safe-area-inset-bottom);
+      min-height: calc(100dvh - 52px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     .profile {
-      margin: 64px 0 24px;
-      padding: 34px;
-      border-radius: 24px;
+      margin: clamp(28px, 7vh, 64px) 0 24px;
+      padding: clamp(20px, 4vw, 34px);
+      border-radius: clamp(20px, 3vw, 24px);
       background: var(--card);
       border: 1px solid var(--hairline);
       display: grid;
-      gap: 20px;
+      gap: clamp(16px, 2.6vw, 22px);
     }
 
     .profile-top {
@@ -159,28 +175,29 @@
 
     .profile h1 {
       margin: 0;
-      font-size: clamp(32px, 4.6vw, 44px);
+      font-size: clamp(28px, 4.8vw, 44px);
       line-height: 1.08;
       letter-spacing: -0.03em;
       font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     .profile-sub {
       margin: 6px 0 0;
-      font-size: 16px;
+      font-size: clamp(14.5px, 2vw, 16px);
       color: var(--secondary);
     }
 
     .avatar {
-      width: 68px;
-      height: 68px;
+      width: clamp(56px, 9vw, 68px);
+      height: clamp(56px, 9vw, 68px);
       flex-shrink: 0;
       border-radius: 999px;
       background: var(--avatar-bg);
       color: var(--avatar-fg);
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: clamp(20px, 3vw, 24px);
       font-weight: 600;
       letter-spacing: -0.02em;
       border: 1px solid var(--hairline);
@@ -189,7 +206,7 @@
     .profile-bio {
       margin: 0;
       max-width: 58ch;
-      font-size: 16px;
+      font-size: clamp(15px, 2vw, 16px);
       line-height: 1.62;
       letter-spacing: -0.005em;
       color: var(--text);
@@ -210,7 +227,7 @@
     .handle-group {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 8px 10px;
       flex-wrap: wrap;
     }
 
@@ -227,16 +244,19 @@
     .readblog-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      min-height: 40px;
       border-radius: 980px;
       font-weight: 500;
       text-decoration: none;
+      white-space: nowrap;
       transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
 
     .pill {
-      padding: 6px 12px;
-      font-size: 12.5px;
+      padding: 8px 14px;
+      font-size: 13px;
       background: transparent;
       border: 1px solid var(--hairline);
       color: var(--secondary);
@@ -249,7 +269,7 @@
     }
 
     .readblog-link {
-      padding: 8px 16px;
+      padding: 9px 18px;
       font-size: 13.5px;
       background: var(--accent);
       border: 1px solid var(--accent);
@@ -263,22 +283,60 @@
     }
 
     footer {
-      padding: 32px 0 48px;
+      padding: 24px 0 40px;
       font-size: 12px;
       color: var(--secondary);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px 16px;
     }
 
     footer a { color: var(--secondary); text-decoration: none; }
     footer a:hover { color: var(--text); }
 
-    @media (max-width: 600px) {
-      .profile { margin: 28px 0 16px; padding: 22px; border-radius: 20px; }
-      .avatar { width: 56px; height: 56px; font-size: 20px; }
-      .nav-links { gap: 12px; }
+    @media (max-width: 768px) {
+      .profile { margin: 28px 0 16px; }
+    }
+
+    @media (max-width: 560px) {
+      .profile-top {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .profile-meta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .pills {
+        width: 100%;
+      }
+
+      .readblog-link {
+        flex: 1 1 100%;
+      }
+
+      .pill {
+        flex: 1 1 calc(50% - 4px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .nav-links a,
+      .theme-toggle,
+      .pill,
+      .readblog-link {
+        transition: none;
+      }
+      .pill:hover,
+      .readblog-link:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -300,15 +358,14 @@
     <section class="profile" aria-label="Profil">
       <div class="profile-top">
         <div>
-          <div class="eyebrow">Shaxsiy muhandislik kundaligi</div>
+          <div class="eyebrow">Muhandis</div>
           <h1>Muhammadamin Vohid</h1>
-          <p class="profile-sub">Backend va Android dasturchi</p>
+          <p class="profile-sub">Backend dasturchi</p>
         </div>
-        <div class="avatar" aria-hidden="true">MV</div>
       </div>
 
       <p class="profile-bio">
-        Arxitektura, ma’lumotlar bazalari, API ishonchliligi va kundalik muhandislik qaydlarini shu yerda jamlayman.
+        Muhandis backend dasturchi Vohid.
       </p>
 
       <div class="profile-meta">
@@ -318,7 +375,7 @@
           <span>Markdown qaydlar</span>
         </div>
         <div class="pills">
-          <a class="readblog-link" href="./blog.html">Blogni o‘qish ›</a>
+          <a class="readblog-link" href="./blog.html">ReadBlog</a>
           <a class="pill" href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram ↗</a>
           <a class="pill" href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
