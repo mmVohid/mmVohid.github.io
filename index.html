@@ -1,350 +1,221 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vohid — Backend dasturchi</title>
-<meta name="claude:search" content="Vohid's personal portfolio site in Uzbek and English. A minimal black card layout showing an introduction, a bilingual blog loaded from GitHub, projects and contact links, with a language switch.">
-<meta name="description" content="Vohid: Backend dasturchi. Python.">
-<link rel="canonical" href="https://mmvohid.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Vohid">
-<meta property="og:title" content="Vohid — Backend dasturchi">
-<meta property="og:description" content="Python yordamida foydali raqamli mahsulotlar quraman. · I build useful digital products with Python.">
-<meta property="og:url" content="https://mmvohid.github.io/">
-<meta property="og:image" content="https://mmvohid.github.io/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vohid — Backend dasturchi">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vohid — Backend dasturchi">
-<meta name="twitter:description" content="Python yordamida foydali raqamli mahsulotlar quraman.">
-<meta name="twitter:image" content="https://mmvohid.github.io/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vohid","url":"https://mmvohid.github.io/","jobTitle":"Backend developer","sameAs":["https://github.com/mmVohid","https://t.me/mmVohid"]}</script>
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23f5f5f5'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='%230a0a0a' font-family='sans-serif'%3EV%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"></noscript>
-<style>
-:root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--hover:#1e1e1e;--line:#2a2a2a;--text:#f5f5f5;--muted:#a3a3a3}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-size-adjust:100%}
-.wrap{max-width:720px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:12px}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-[tabindex="-1"]:focus{outline:none}
-.skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;z-index:10}
-.skip:focus{top:12px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
-.pill{min-height:44px;min-width:56px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;transition:background .2s}
-.pill:hover{background:var(--hover)}
-.card{background:var(--card);border-radius:24px;padding:24px}
-.avatar{width:64px;height:64px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:700}
-h1{font-size:clamp(30px,7vw,48px);line-height:1.12;letter-spacing:-.02em;margin:20px 0 12px}
-.muted{color:var(--muted)}
-.primary{margin-top:20px;background:var(--text);color:var(--bg);border:0;min-height:52px;width:100%}
-.primary:hover{background:#e5e5e5}
-h2{font-size:14px;font-weight:600;color:var(--muted);margin:20px 4px 0}
-h1.lbl{font-size:14px;font-weight:600;color:var(--muted);margin:20px 4px 0;letter-spacing:0;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px}
-ul.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-ul.tags li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.links a{background:var(--card);min-height:48px;border:0;padding:0 8px}
-.links a:hover{background:var(--hover)}
-.mail{text-align:center;font-size:14px;color:var(--muted);overflow-wrap:anywhere;user-select:all}
-nav.top{display:flex;gap:4px;align-items:center}
-nav.top a{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:14px;color:var(--muted)}
-nav.top a:hover,nav.top a[aria-current]{color:var(--text)}
-.brand{min-height:44px;display:inline-flex;align-items:center}
-.view{display:flex;flex-direction:column;gap:12px}
-[hidden]{display:none!important}
-.hero{text-align:center}
-.hero .avatar{margin:0 auto;width:96px;height:96px;font-size:40px;overflow:hidden;position:relative}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
-.two .primary{margin:0;min-height:48px;padding:0 8px}
-.two a:not(.primary){min-height:48px}
-.about p+p{margin-top:12px}
-.project{display:block;padding:20px;transition:background .2s,transform .2s}
-.project:hover{background:var(--hover);transform:translateY(-2px)}
-.project h3{font-size:18px;line-height:1.3;margin-bottom:6px}
-.project p{font-size:14px}
-.post{display:block;padding:20px;transition:background .2s,transform .2s}
-.post:hover{background:var(--hover);transform:translateY(-2px)}
-.post .t{font-size:18px;line-height:1.35;margin:6px 0 4px;color:var(--text);font-weight:700}
-.post p{font-size:14px}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.badge{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;letter-spacing:.04em}
-.skel{height:112px;background:linear-gradient(90deg,var(--card) 25%,var(--hover) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.state{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
-.state .pill{background:var(--text);color:var(--bg);border:0}
-.article h1{font-size:clamp(26px,6vw,36px);margin:8px 0 20px}
-.article h2{color:var(--text);font-size:20px;margin:28px 0 8px}
-.article h3{font-size:17px;margin:20px 0 8px}
-.article p,.article ul.md,.article ol.md,.article blockquote{margin:0 0 14px}
-.article ul.md,.article ol.md{padding-left:22px}
-.article li{margin-bottom:4px}
-.article a:not(.pill){text-decoration:underline;text-underline-offset:3px}
-.article blockquote{border-left:3px solid var(--line);padding:2px 0 2px 16px;color:var(--muted)}
-.article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-.article img{max-width:100%;height:auto;border-radius:12px;margin:4px 0 14px}
-.article code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
-.article p code,.article li code{background:var(--bg);border-radius:6px;padding:2px 6px}
-.code{position:relative;margin:0 0 14px}
-.code pre{background:var(--bg);border-radius:12px;padding:56px 14px 14px;overflow-x:auto;font-size:13px;line-height:1.6}
-.copy{position:absolute;top:6px;right:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600}
-.copy:hover{background:var(--hover)}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pager a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;transition:background .2s}
-.pager a:hover{background:var(--hover)}
-.pager a:only-child{grid-column:1/-1}
-.pager .next{text-align:right}
-.pager small{font-size:12px;color:var(--muted)}
-.pager strong{font-size:15px;line-height:1.35}
-footer{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VohidBlog</title>
+  <meta name="description" content="Iqtisod, tahlil, texnologiya va shaxsiy tajribalar haqida qisqa va lo‘nda qaydlar." />
+  <link rel="canonical" href="https://mmvohid.github.io/" />
+  <link rel="alternate" type="application/rss+xml" title="Vohid Blog RSS" href="/feed.xml" />
+
+  <!-- Open Graph / Telegram & LinkedIn kartalari -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vohid — Mini Blog" />
+  <meta property="og:description" content="Iqtisod, tahlil, texnologiya va shaxsiy tajribalar haqida qaydlar." />
+  <meta property="og:url" content="https://mmvohid.github.io/" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --muted: #595959;
+      --border: #e5e5e5;
+      --card: #f8f9fa;
+      --accent: #0056b3;
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --text: #e6e6e6;
+      --muted: #a0a0a0;
+      --border: #2c2c2c;
+      --card: #1c1c1c;
+      --accent: #66b0ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 68ch; /* 65-75 belgi o'qish kengligi */
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+    button.theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .intro { color: var(--muted); margin-bottom: 1.5rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .tag-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .tag-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    article.post-item {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    article.post-item h2 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+    article.post-item a { color: var(--text); text-decoration: none; }
+    article.post-item a:hover { color: var(--accent); }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main" data-t="skip">Asosiy qismga o‘tish</a>
-<div class="wrap">
-<header>
-  <a class="brand" href="#home">Vohid</a>
-  <nav class="top" aria-label="Asosiy menyu" data-al="navMain">
-    <a href="#blog" data-t="blog">Blog</a>
-    <a href="https://t.me/mmVohid" target="_blank" rel="noopener" data-t="telegram">Xabar yozish</a>
-    <button class="pill" id="lang" type="button" aria-label="Switch to English">EN</button>
-  </nav>
-</header>
-<main id="main" tabindex="-1">
-<div class="view" id="home">
-  <section class="card hero">
-    <div class="avatar" aria-hidden="true">V<img src="https://github.com/mmVohid.png?size=192" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>
-    <h1>Vohid</h1>
-    <p data-t="role">Backend dasturchi</p>
-    <p class="muted" data-t="bio">Python yordamida foydali raqamli mahsulotlar quraman.</p>
-    <div class="two">
-      <a class="pill primary" href="#blog" data-t="read">Blogni o‘qish</a>
-      <a class="pill" href="#about" data-t="about">Men haqimda</a>
-    </div>
-  </section>
-  <nav class="links" aria-label="Aloqa" data-al="navContact">
-    <a class="pill" href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a>
-    <a class="pill" href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
-    <a class="pill" href="mailto:mnmbackend@gmail.com">Email</a>
-  </nav>
-  <p class="mail">mnmbackend@gmail.com</p>
-  <section class="view" id="latest" hidden>
-    <h2 data-t="latest">Yangi postlar</h2>
-    <div class="view" id="latestList"></div>
-    <a class="pill" href="#blog" data-t="all" style="align-self:flex-start">Barcha postlar</a>
-  </section>
-</div>
-<div class="view" id="about" hidden>
-  <h1 class="lbl" data-t="about">Men haqimda</h1>
-  <section class="card about"><p data-t="role">Backend dasturchi</p><p class="muted" data-t="bio">Python yordamida foydali raqamli mahsulotlar quraman.</p><p data-t="aboutP">Men Python’da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.</p></section>
-  <h2 data-t="work">Loyihalar</h2>
-  <a class="card project" href="https://github.com/mmVohid/V-Port" target="_blank" rel="noopener"><h3>V-Port ↗</h3><p class="muted" data-t="p2">Reklamasiz va hisobsiz ochiq kodli yuklagich</p></a>
-  <h2 data-t="skills">Ko‘nikmalar</h2>
-  <section class="card"><ul class="tags"><li>Python</li><li>Backend</li><li>DevOps</li><li>CI/CD</li><li>Git &amp; GitHub</li></ul></section>
-  <h2 data-t="contact">Aloqa</h2>
-  <section class="card about"><p class="muted" data-t="contactP">Hamkorlik yoki savol bo‘lsa, yozing.</p><div class="two"><a class="pill primary" href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a><a class="pill" href="mailto:mnmbackend@gmail.com">Email</a></div></section>
-</div>
-<div class="view" id="blog" hidden>
-  <h1 class="lbl" data-t="blog">Blog</h1>
-  <div class="view" id="list"></div>
-</div>
-<div class="view" id="post" hidden>
-  <a class="pill" href="#blog" data-t="back" style="align-self:flex-start">← Orqaga</a>
-  <article class="card article" id="article"></article>
-  <nav class="pager" id="pager" aria-label="Postlar" data-al="navPosts"></nav>
-</div>
-</main>
-<footer>© <span id="yr"></span> Vohid</footer>
-</div>
-<noscript><p style="text-align:center;padding:24px">JavaScript kerak / JavaScript is required.</p></noscript>
-<script>
-const REPO='mmVohid/mmVohid.github.io';
-const T={
-uz:{title:"Vohid — Backend dasturchi",desc:"Vohid: Backend dasturchi. Python.",skip:"Asosiy qismga o‘tish",role:"Backend dasturchi",bio:"Python yordamida foydali raqamli mahsulotlar quraman.",aboutP:"Men Python’da backend yozaman va kundalik ishni yengillashtiradigan vositalar yarataman. Bu yerda o‘rganganlarim va qurgan narsalarimni yozib boraman.",blog:"Blog",channel:"Kanal",read:"Blogni o‘qish",about:"Men haqimda",work:"Loyihalar",p2:"Reklamasiz va hisobsiz ochiq kodli yuklagich",skills:"Ko‘nikmalar",contact:"Aloqa",contactP:"Hamkorlik yoki savol bo‘lsa, yozing.",telegram:"Xabar yozish",navMain:"Asosiy menyu",navContact:"Aloqa",navPosts:"Postlar",back:"← Orqaga",latest:"Yangi postlar",all:"Barcha postlar",min:"daqiqa o‘qish",copyLink:"Havolani nusxalash",copied:"Nusxalandi ✓",shareTg:"Telegram’da ulashish",codeCopy:"Nusxa",newer:"← Yangiroq",older:"Eskiroq →",retry:"Qayta urinish",notFound:"Post topilmadi.",empty:"Hozircha post yo‘q.",error:"Postlarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring."},
-en:{title:"Vohid — Backend developer",desc:"Vohid: Backend developer. Python.",skip:"Skip to content",role:"Backend developer",bio:"I build useful digital products with Python.",aboutP:"I write backend code in Python and build tools that make everyday work easier. This is where I share what I learn and build.",blog:"Blog",channel:"Channel",read:"Read the blog",about:"About me",work:"Projects",p2:"An open-source downloader with no ads and no accounts",skills:"Skills",contact:"Contact",contactP:"Got a question or want to work together? Get in touch.",telegram:"Send a message",navMain:"Main",navContact:"Contact",navPosts:"Posts",back:"← Back",latest:"Latest posts",all:"All posts",min:"min read",copyLink:"Copy link",copied:"Copied ✓",shareTg:"Share on Telegram",codeCopy:"Copy",newer:"← Newer",older:"Older →",retry:"Try again",notFound:"Post not found.",empty:"No posts yet.",error:"Couldn’t load posts. Try again in a moment."}
-};
-const $=id=>document.getElementById(id);
-const FILE=/^(\d{4}-\d{2}-\d{2})-(.+?)(?:\.(uz|en))?\.md$/;
-let lang='uz',posts=null,loading=null,turn=0;
-const other=l=>l==='uz'?'en':'uz';
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
-function fmt(d){const [y,m,day]=d.split('-').map(Number);if(lang==='uz')return day+' '+MON[m-1]+', '+y;try{return new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(d))}catch(e){return d}}
+  <div class="container">
+    <header>
+      <h1>Vohid</h1>
+      <div class="nav-actions">
+        <a href="/feed.xml" style="color: var(--muted); text-decoration: none; font-size: 0.9rem;">RSS</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Mavzuni almashtirish">Mavzu</button>
+      </div>
+    </header>
 
-/* ---- Markdown ---- */
-function inline(s){
-  const code=[];
-  s=esc(s).replace(/`([^`]+)`/g,(m,c)=>'\u0000'+(code.push(c)-1)+'\u0000');
-  s=s.replace(/!\[([^\]]*)\]\((https:[^)\s]+|[\w./-]+)\)/g,'<img src="$2" alt="$1" loading="lazy">')
-     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
-     .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
-     .replace(/\*([^*]+)\*/g,'<em>$1</em>');
-  return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>'<code>'+code[i]+'</code>');
-}
-function blocks(text){
-  const out=[];let para=[],list=null,quote=[];
-  const fp=()=>{if(para.length){out.push('<p>'+para.map(inline).join('<br>')+'</p>');para=[]}};
-  const fl=()=>{if(list){out.push('<'+list.t+' class="md">'+list.i.map(x=>'<li>'+inline(x)+'</li>').join('')+'</'+list.t+'>');list=null}};
-  const fq=()=>{if(quote.length){out.push('<blockquote>'+quote.map(inline).join('<br>')+'</blockquote>');quote=[]}};
-  const flush=()=>{fp();fl();fq()};
-  for(const line of text.split('\n')){
-    let m;
-    if(!line.trim()){flush();continue}
-    if(m=line.match(/^(#{1,3})\s+(.*)/)){flush();const n=Math.max(2,m[1].length);out.push('<h'+n+'>'+inline(m[2])+'</h'+n+'>')}
-    else if(/^(-{3,}|\*{3,})\s*$/.test(line)){flush();out.push('<hr>')}
-    else if(m=line.match(/^>\s?(.*)/)){fp();fl();quote.push(m[1])}
-    else if(m=line.match(/^[-*]\s+(.*)/)){fp();fq();if(list&&list.t!=='ul')fl();(list=list||{t:'ul',i:[]}).i.push(m[1])}
-    else if(m=line.match(/^\d+\.\s+(.*)/)){fp();fq();if(list&&list.t!=='ol')fl();(list=list||{t:'ol',i:[]}).i.push(m[1])}
-    else{fl();fq();para.push(line)}
-  }
-  flush();return out.join('');
-}
-function md(src){
-  return src.replace(/\r/g,'').split(/^```[^\n]*$/m).map((part,i)=>
-    i%2?'<div class="code"><button class="copy" type="button" data-code>'+T[lang].codeCopy+'</button><pre><code>'+esc(part.replace(/^\n+|\s+$/g,''))+'</code></pre></div>':blocks(part)
-  ).join('');
-}
+    <p class="intro">
+      Salom! Bu mening shaxsiy mini-blogim. Bu yerda iqtisodiy kuzatuvlar, tahlillar, texnologiya va foydali tajribalar haqida qisqa qaydlar ulashaman.
+    </p>
 
-/* ---- Posts (GitHub: posts/YYYY-MM-DD-slug.md, posts/YYYY-MM-DD-slug.en.md) ---- */
-function info(src,slug){
-  const body=src.replace(/\r/g,'');
-  const h=body.match(/^#\s+(.+)$/m);
-  const title=h?h[1].trim():slug.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
-  const rest=body.replace(/^#\s+.+$/m,'').trim();
-  const para=rest.split(/\n{2,}/).find(b=>!/^(#|```|[-*>]|\d+\.|!\[|---)/.test(b.trim()))||'';
-  const plain=para.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[`*_>#]/g,'').replace(/\s+/g,' ').trim();
-  const excerpt=plain.length>140?plain.slice(0,137).replace(/\s+\S*$/,'')+'…':plain;
-  return {title,excerpt,min:Math.max(1,Math.round(rest.split(/\s+/).length/200)),body:rest};
-}
-async function listing(){
-  try{
-    const r=await fetch('posts/index.json',{cache:'no-cache'});
-    if(r.ok){const j=await r.json();if(Array.isArray(j))return j.filter(n=>typeof n==='string')}
-  }catch(e){}
-  let c;try{c=JSON.parse(localStorage.getItem('posts-v2'))}catch(e){}
-  if(c&&Date.now()-c.t<6e5)return c.files;
-  try{
-    const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/posts');
-    let files;
-    if(r.status===404)files=[];
-    else if(r.ok)files=(await r.json()).map(f=>f.name);
-    else throw 0;
-    try{localStorage.setItem('posts-v2',JSON.stringify({t:Date.now(),files}))}catch(e){}
-    return files;
-  }catch(e){if(c)return c.files;throw e}
-}
-async function build(){
-  const names=(await listing()).filter(n=>FILE.test(n));
-  const groups={};
-  await Promise.all(names.map(async n=>{
-    const m=n.match(FILE),l=m[3]||'uz';
-    let src;
-    try{const r=await fetch('posts/'+encodeURIComponent(n));if(!r.ok)return;src=await r.text()}catch(e){return}
-    (groups[m[1]+'-'+m[2]]=groups[m[1]+'-'+m[2]]||{id:m[1]+'-'+m[2],date:m[1],v:{}}).v[l]=info(src,m[2]);
-  }));
-  const out=Object.values(groups).sort((a,b)=>b.id.localeCompare(a.id));
-  if(names.length&&!out.length)throw 0;
-  return out;
-}
-function load(){
-  if(posts)return Promise.resolve(posts);
-  return loading||(loading=build().then(p=>posts=p).finally(()=>loading=null));
-}
-const pick=p=>{const l=p.v[lang]?lang:other(lang);return {l,v:p.v[l],fb:l!==lang}};
-function card(p,lvl){
-  const {l,v,fb}=pick(p);
-  return '<a class="card post"'+(fb?' lang="'+l+'"':'')+' href="#post-'+encodeURIComponent(p.id)+'"><div class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time><span>· '+v.min+' '+T[lang].min+'</span>'+(fb?'<span class="badge">'+l.toUpperCase()+'</span>':'')+'</div><h'+lvl+' class="t">'+esc(v.title)+'</h'+lvl+'>'+(v.excerpt?'<p class="muted">'+esc(v.excerpt)+'</p>':'')+'</a>';
-}
-const note=k=>'<section class="card muted state"><p>'+T[lang][k]+'</p></section>';
-const failed=()=>'<section class="card muted state"><p>'+T[lang].error+'</p><button class="pill" type="button" data-retry>'+T[lang].retry+'</button></section>';
-const skel=n=>'<div class="card skel" aria-hidden="true"></div>'.repeat(n);
+    <input type="search" id="searchInput" class="search-input" placeholder="Maqolalar bo‘yicha qidirish..." />
+    <div class="controls" id="tagContainer"></div>
 
-/* ---- SEO helpers ---- */
-const descEl=document.querySelector('meta[name=description]');
-function setMeta(title,desc){document.title=title;descEl.setAttribute('content',desc)}
+    <main id="postList"></main>
 
-/* ---- Router ---- */
-async function route(noFocus){
-  const h=location.hash.slice(1)||'home';
-  const view=h.startsWith('post-')?'post':(['about','blog'].includes(h)?h:'home');
-  const mine=++turn;
-  ['home','about','blog','post'].forEach(v=>$(v).hidden=v!==view);
-  document.querySelectorAll('nav.top a[href="#blog"]').forEach(a=>view==='blog'||view==='post'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const vt={about:T[lang].about,blog:T[lang].blog}[view];
-  setMeta(vt?vt+' — Vohid':T[lang].title,T[lang].desc);
-  if(!noFocus)$('main').focus({preventScroll:true});
-  if(view==='about')return;
-  if(view==='home'){
-    try{
-      const all=await load();
-      if(mine!==turn)return;
-      $('latest').hidden=!all.length;
-      $('latestList').innerHTML=all.slice(0,2).map(p=>card(p,3)).join('');
-    }catch(e){if(mine===turn)$('latest').hidden=true}
-    return;
-  }
-  const box=view==='blog'?$('list'):$('article');
-  if(view==='blog')box.innerHTML=skel(3);else{box.innerHTML=skel(1);$('pager').innerHTML=''}
-  try{
-    const all=await load();
-    if(mine!==turn)return;
-    if(view==='blog'){
-      box.innerHTML=all.length?all.map(p=>card(p,2)).join(''):note('empty');
-      return;
+    <footer>
+      <span>© 2026 mmVohid</span>
+      <div>
+        <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Dark/Light mavzu boshqaruvi
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.setAttribute("data-theme", savedTheme);
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    // O'qish vaqtini hisoblash
+    function calcReadTime(html) {
+      const text = html.replace(/<[^>]*>/g, " ").trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      return Math.max(1, Math.ceil(words / 180));
     }
-    let id=h.slice(5);try{id=decodeURIComponent(id)}catch(e){}
-    const i=all.findIndex(x=>x.id===id);
-    if(i<0){box.innerHTML='<p class="muted">'+T[lang].notFound+'</p>';return}
-    const p=all[i],{l,v}=pick(p);
-    const url=location.href;
-    if(l!==lang)box.lang=l;else box.removeAttribute('lang');
-    box.innerHTML='<div class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time><span>· '+v.min+' '+T[lang].min+'</span>'+(l!==lang?'<span class="badge">'+l.toUpperCase()+'</span>':'')+'</div><h1>'+esc(v.title)+'</h1>'+md(v.body)+
-      '<div class="actions"><button class="pill" type="button" data-link>'+T[lang].copyLink+'</button><a class="pill" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(v.title)+'">'+T[lang].shareTg+'</a></div>';
-    const nw=all[i-1],od=all[i+1];
-    $('pager').innerHTML=(nw?'<a class="card" href="#post-'+encodeURIComponent(nw.id)+'"><small>'+T[lang].newer+'</small><strong>'+esc(pick(nw).v.title)+'</strong></a>':'')+(od?'<a class="card next" href="#post-'+encodeURIComponent(od.id)+'"><small>'+T[lang].older+'</small><strong>'+esc(pick(od).v.title)+'</strong></a>':'');
-    setMeta(v.title+' — Vohid',v.excerpt||T[lang].desc);
-  }catch(e){if(mine===turn)box.innerHTML=failed()}
-}
-function show(l){
-  lang=l;
-  document.documentElement.lang=l;
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
-  document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.al]));
-  $('lang').textContent=l==='uz'?'EN':'UZ';
-  $('lang').setAttribute('aria-label',l==='uz'?'Switch to English':'O‘zbekchaga o‘tish');
-}
-async function copy(btn,text,label){
-  try{await navigator.clipboard.writeText(text)}catch(e){
-    const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();
-  }
-  btn.textContent=T[lang].copied;setTimeout(()=>btn.textContent=label,1600);
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-code'))copy(b,b.nextElementSibling.textContent,T[lang].codeCopy);
-  else if(b.hasAttribute('data-link'))copy(b,location.href,T[lang].copyLink);
-  else if(b.hasAttribute('data-retry')){posts=null;try{localStorage.removeItem('posts-v2')}catch(_){}route()}
-});
-$('lang').addEventListener('click',()=>{show(other(lang));try{localStorage.setItem('lang',lang)}catch(e){}route(true)});
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-$('yr').textContent=new Date().getFullYear();
-let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-show(saved||((navigator.language||'').toLowerCase().startsWith('en')?'en':'uz'));
-route(true);
-</script>
+
+    let allPosts = [];
+    let activeTag = "Barchasi";
+
+    async function init() {
+      const res = await fetch("/posts.json");
+      allPosts = await res.json();
+      renderTags();
+      renderPosts();
+    }
+
+    function renderTags() {
+      const tags = ["Barchasi", ...new Set(allPosts.flatMap(p => p.tags))];
+      const container = document.getElementById("tagContainer");
+      container.innerHTML = tags.map(t =>
+        `<button class="tag-btn ${t === activeTag ? "active" : ""}" onclick="selectTag('${t}')">${t}</button>`
+      ).join("");
+    }
+
+    function selectTag(tag) {
+      activeTag = tag;
+      renderTags();
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = allPosts.filter(p => {
+        const matchTag = activeTag === "Barchasi" || p.tags.includes(activeTag);
+        const matchText = p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q);
+        return matchTag && matchText;
+      });
+
+      const list = document.getElementById("postList");
+      if (!filtered.length) {
+        list.innerHTML = "<p style='color: var(--muted)'>Mos maqola topilmadi.</p>";
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => `
+        <article class="post-item">
+          <h2><a href="/post.html?id=${encodeURIComponent(p.id)}">${p.title}</a></h2>
+          <div class="meta">
+            ${p.date} · ${calcReadTime(p.content)} daqiqa o‘qish · #${p.tags.join(" #")}
+          </div>
+          <p style="margin: 0;">${p.summary}</p>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderPosts);
+    init();
+  </script>
 </body>
 </html>
