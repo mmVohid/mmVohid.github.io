@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>mmVohid</title>
-  <meta name="description" content="Backend va Android dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
+  <meta name="description" content="Backend dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
   <link rel="canonical" href="https://mmvohid.github.io/" />
   <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111113'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='26' font-weight='600'%3EMV%3C/text%3E%3C/svg%3E" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="mmVohid — Backend qaydlar" />
-  <meta property="og:description" content="Backend va Android dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
+  <meta property="og:description" content="Backend dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
   <meta property="og:url" content="https://mmvohid.github.io/" />
   <meta property="og:image" content="https://mmvohid.github.io/og-image.png" />
 
@@ -258,30 +258,6 @@
       color: var(--text);
     }
 
-    .latest-note {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: var(--pill-bg);
-      border: 1px solid var(--hairline);
-      font-size: 13px;
-      color: var(--secondary);
-    }
-
-    .latest-note.is-visible { display: flex; }
-
-    .latest-note a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .latest-note a:hover { color: var(--accent); }
-
     .profile-meta {
       display: flex;
       flex-wrap: wrap;
@@ -440,7 +416,7 @@
         <div>
           <div class="eyebrow">Shaxsiy muhandislik kundaligi</div>
           <h1>Muhammadamin Vohid</h1>
-          <p class="profile-sub">Backend va Android dasturchi</p>
+          <p class="profile-sub">Backend dasturchi</p>
         </div>
         <span class="status-chip" title="Joylashuv">
           <span class="status-dot" aria-hidden="true"></span>
@@ -451,11 +427,6 @@
       <p class="profile-bio">
         Xizmatlar arxitekturasi, ma’lumotlar bazalari, API ishonchliligi va kundalik muhandislik tajribalaridan qisqa, amaliy qaydlar.
       </p>
-
-      <div class="latest-note" id="latestNote" aria-live="polite">
-        <span id="latestMeta">So‘nggi qayd</span>
-        <a id="latestLink" href="./blog.html"></a>
-      </div>
 
       <div class="profile-meta">
         <div class="handle-group">
@@ -512,36 +483,6 @@
         setTimeout(() => { copyBtn.textContent = "Nusxalash"; }, 1600);
       }
     });
-
-    async function loadLatestNote() {
-      try {
-        const res = await fetch("./posts/index.json", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (data.posts || []);
-        if (!items.length) return;
-
-        const first = items[0];
-        const file = typeof first === "string" ? first : first.file;
-        const date = typeof first === "string" ? (first.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] : first.date;
-        const title = typeof first === "string"
-          ? first.replace(/^\d{4}-\d{2}-\d{2}-|\.(uz|en)?\.md$/g, "").replace(/-/g, " ")
-          : (first.title || file);
-
-        const latestNote = document.getElementById("latestNote");
-        const latestMeta = document.getElementById("latestMeta");
-        const latestLink = document.getElementById("latestLink");
-
-        latestMeta.textContent = date ? `So‘nggi qayd · ${date}` : "So‘nggi qayd";
-        latestLink.textContent = `${title} ›`;
-        latestLink.href = `./post.html?file=${encodeURIComponent(file)}`;
-        latestNote.classList.add("is-visible");
-      } catch {
-        // Silent fallback to keep minimal profile clean
-      }
-    }
-
-    loadLatestNote();
   </script>
 </body>
 </html>
