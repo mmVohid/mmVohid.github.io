@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mmVohid — Backend Notes</title>
-  <meta name="description" content="Distributed systems, databases, API dizayni va production postmortems." />
+  <meta name="description" content="Backend devoloper" />
   <link rel="canonical" href="https://mmvohid.github.io/" />
   <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="mmVohid — Backend Notes" />
-  <meta property="og:description" content="Distributed systems, databases, API dizayni va production postmortems." />
+  <meta property="og:description" content="Backend devoloper" />
   <meta property="og:url" content="https://mmvohid.github.io/" />
+  <meta property="og:image" content="https://mmvohid.github.io/og-image.png" />
 
   <style>
     :root {
@@ -87,11 +88,7 @@
       font-size: 13px;
     }
 
-    .nav-links a {
-      color: var(--secondary);
-      text-decoration: none;
-    }
-
+    .nav-links a { color: var(--secondary); text-decoration: none; }
     .nav-links a:hover { color: var(--text); }
 
     .theme-toggle {
@@ -107,11 +104,7 @@
 
     .theme-toggle:hover { background: var(--surface); }
 
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
 
     .hero {
       padding: 72px 0 52px;
@@ -167,11 +160,7 @@
       box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .tag {
       appearance: none;
@@ -185,12 +174,7 @@
     }
 
     .tag:hover { color: var(--text); }
-
-    .tag.active {
-      background: var(--text);
-      color: var(--bg);
-      font-weight: 500;
-    }
+    .tag.active { background: var(--text); color: var(--bg); font-weight: 500; }
 
     .post {
       padding: 32px 0;
@@ -199,10 +183,7 @@
       gap: 8px;
     }
 
-    .post-meta {
-      font-size: 13px;
-      color: var(--secondary);
-    }
+    .post-meta { font-size: 13px; color: var(--secondary); }
 
     .post h2 {
       margin: 0;
@@ -212,11 +193,7 @@
       font-weight: 600;
     }
 
-    .post h2 a {
-      color: var(--text);
-      text-decoration: none;
-    }
-
+    .post h2 a { color: var(--text); text-decoration: none; }
     .post h2 a:hover { color: var(--accent); }
 
     .post-summary {
@@ -251,11 +228,7 @@
       gap: 16px;
     }
 
-    footer a {
-      color: var(--secondary);
-      text-decoration: none;
-    }
-
+    footer a { color: var(--secondary); text-decoration: none; }
     footer a:hover { color: var(--text); }
   </style>
 </head>
@@ -264,7 +237,7 @@
     <div class="nav-inner">
       <a class="brand" href="/">mmVohid</a>
       <div class="nav-links">
-        <a href="/feed.xml">RSS</a>
+        <a href="/sitemap.xml">Sitemap</a>
         <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
         <button class="theme-toggle" id="themeBtn" type="button">Dark</button>
       </div>
@@ -274,21 +247,21 @@
   <div class="wrap">
     <section class="hero">
       <div class="eyebrow">Backend Engineering Log</div>
-      <h1>Systems, APIs va ishonchlilik.</h1>
-      <p>Ma’lumotlar bazasi indekslari, navbatlar, keshlash, xato tahlillari va ishlab chiqarishdagi amaliy yechimlar.</p>
+      <h1>Backend devoloper.</h1>
+      <p>Notions</p>
     </section>
 
     <section class="toolbar">
-      <input id="search" class="search" type="search" placeholder="SQL, API, queue yoki teg bo‘yicha qidirish" />
+      <input id="search" class="search" type="search" placeholder="Sarlavha, til (uz/en) yoki fayl nomi bo‘yicha qidirish" />
       <div id="tags" class="tags"></div>
     </section>
 
-    <main id="posts" class="posts"></main>
+    <main id="posts" class="posts"><p style="color:var(--secondary); padding:24px 0;">Yuklanmoqda…</p></main>
 
     <footer>
       <span>Copyright © 2026 mmVohid</span>
       <div style="display:flex; gap:18px;">
-        <a href="/feed.xml">RSS</a>
+        <a href="/sitemap.xml">Sitemap</a>
         <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
@@ -310,30 +283,94 @@
       applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    function readMinutes(html) {
-      const words = html.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    function parseFrontmatter(raw) {
+      const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+      const meta = {};
+      let body = raw;
+      if (match) {
+        body = match[2];
+        match[1].split("\n").forEach(line => {
+          const idx = line.indexOf(":");
+          if (idx > -1) {
+            const k = line.slice(0, idx).trim();
+            const v = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+            meta[k] = v;
+          }
+        });
+      }
+      return { meta, body };
+    }
+
+    function parseFileMeta(filename) {
+      const m = filename.match(/^(\d{4}-\d{2}-\d{2})-(.+?)(?:\.(en|uz))?\.md$/);
+      const date = m ? m[1] : "";
+      const slug = m ? m[2] : filename.replace(/\.md$/, "");
+      const lang = m && m[3] ? m[3] : "uz";
+      return { date, slug, lang };
+    }
+
+    function extractTitleAndSummary(body, fallbackSlug) {
+      const lines = body.split("\n");
+      let title = fallbackSlug.replace(/-/g, " ");
+      const textLines = [];
+      for (const line of lines) {
+        const h1 = line.match(/^#\s+(.+)/);
+        if (h1 && title === fallbackSlug.replace(/-/g, " ")) {
+          title = h1[1].trim();
+          continue;
+        }
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("```")) continue;
+        textLines.push(trimmed.replace(/[*_`>#-]/g, ""));
+        if (textLines.join(" ").length > 170) break;
+      }
+      const summary = textLines.join(" ").slice(0, 180).trim();
+      return { title, summary };
+    }
+
+    function readMinutes(text) {
+      const words = text.replace(/[#*`>-]/g, " ").trim().split(/\s+/).filter(Boolean).length;
       return Math.max(1, Math.ceil(words / 180));
     }
 
     let posts = [];
-    let activeTag = "all";
+    let activeLang = "all";
 
     async function load() {
-      const res = await fetch("/posts.json");
-      posts = await res.json();
+      const res = await fetch("./posts/index.json", { cache: "no-store" });
+      const files = await res.json();
+
+      const loaded = await Promise.all(files.map(async (file) => {
+        const mdRes = await fetch(`./posts/${encodeURIComponent(file)}`, { cache: "no-store" });
+        if (!mdRes.ok) return null;
+        const raw = await mdRes.text();
+        const { meta, body } = parseFrontmatter(raw);
+        const fileMeta = parseFileMeta(file);
+        const extracted = extractTitleAndSummary(body, fileMeta.slug);
+        return {
+          file,
+          date: meta.date || fileMeta.date,
+          lang: meta.lang || fileMeta.lang,
+          title: meta.title || extracted.title,
+          summary: meta.description || meta.summary || extracted.summary || "Markdown qayd.",
+          minutes: readMinutes(body)
+        };
+      }));
+
+      posts = loaded.filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
       renderTags();
       renderPosts();
     }
 
     function renderTags() {
-      const tags = ["all", ...new Set(posts.flatMap(p => p.tags || []))];
+      const langs = ["all", ...new Set(posts.map(p => p.lang))];
       const el = document.getElementById("tags");
-      el.innerHTML = tags.map(t =>
-        `<button class="tag ${t === activeTag ? "active" : ""}" data-tag="${t}">${t}</button>`
+      el.innerHTML = langs.map(l =>
+        `<button class="tag ${l === activeLang ? "active" : ""}" data-lang="${l}">${l}</button>`
       ).join("");
       el.querySelectorAll("button").forEach(b => {
         b.addEventListener("click", () => {
-          activeTag = b.dataset.tag;
+          activeLang = b.dataset.lang;
           renderTags();
           renderPosts();
         });
@@ -343,12 +380,12 @@
     function renderPosts() {
       const q = document.getElementById("search").value.trim().toLowerCase();
       const filtered = posts.filter(p => {
-        const tagOk = activeTag === "all" || (p.tags || []).includes(activeTag);
+        const langOk = activeLang === "all" || p.lang === activeLang;
         const textOk = !q ||
           p.title.toLowerCase().includes(q) ||
           p.summary.toLowerCase().includes(q) ||
-          (p.tags || []).some(t => t.toLowerCase().includes(q));
-        return tagOk && textOk;
+          p.file.toLowerCase().includes(q);
+        return langOk && textOk;
       });
 
       const container = document.getElementById("posts");
@@ -359,16 +396,23 @@
 
       container.innerHTML = filtered.map(p => `
         <article class="post">
-          <div class="post-meta">${p.date} · ${readMinutes(p.content)} min read · ${(p.tags || []).join(" / ")}</div>
-          <h2><a href="/post.html?id=${encodeURIComponent(p.id)}">${p.title}</a></h2>
-          <p class="post-summary">${p.summary}</p>
-          <a class="read-link" href="/post.html?id=${encodeURIComponent(p.id)}">Read note ›</a>
+          <div class="post-meta">${p.date} ·${p.minutes} min read · ${p.lang}</div>
+          <h2><a href="./post.html?file=${encodeURIComponent(p.file)}">${escapeHtml(p.title)}</a></h2>
+          <p class="post-summary">${escapeHtml(p.summary)}</p>
+          <a class="read-link" href="./post.html?file=${encodeURIComponent(p.file)}">Read note ›</a>
         </article>
       `).join("");
     }
 
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
     document.getElementById("search").addEventListener("input", renderPosts);
-    load();
+    load().catch(() => {
+      document.getElementById("posts").innerHTML =
+        `<p style="color:var(--secondary); padding:32px 0;">posts/index.json yuklanmadi.</p>`;
+    });
   </script>
 </body>
 </html>
