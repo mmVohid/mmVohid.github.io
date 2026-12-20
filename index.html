@@ -18,6 +18,7 @@
     :root {
       --bg: #ffffff;
       --surface: #f5f5f7;
+      --card: #f5f5f7;
       --nav-bg: rgba(255, 255, 255, 0.78);
       --text: #1d1d1f;
       --secondary: #6e6e73;
@@ -26,16 +27,14 @@
       --accent-hover: #0077ed;
       --badge-bg: rgba(0, 0, 0, 0.05);
       --focus: rgba(0, 113, 227, 0.35);
-      --banner-bg: linear-gradient(135deg, #efe2f7 0%, #e4e8fb 100%);
-      --banner-text: #1d1d1f;
-      --banner-sub: #52525b;
-      --avatar-bg: linear-gradient(135deg, #8b3dff 0%, #c048c9 100%);
-      --profile-body-bg: #f5f5f7;
+      --avatar-bg: #1d1d1f;
+      --avatar-fg: #ffffff;
     }
 
     [data-theme="dark"] {
       --bg: #000000;
       --surface: #161617;
+      --card: #121214;
       --nav-bg: rgba(0, 0, 0, 0.76);
       --text: #f5f5f7;
       --secondary: #86868b;
@@ -44,11 +43,8 @@
       --accent-hover: #409cff;
       --badge-bg: rgba(255, 255, 255, 0.09);
       --focus: rgba(41, 151, 255, 0.45);
-      --banner-bg: linear-gradient(135deg, #e5ccf0 0%, #d3c6f2 100%);
-      --banner-text: #141418;
-      --banner-sub: #4b4b55;
-      --avatar-bg: linear-gradient(135deg, #6d28d9 0%, #a855f7 100%);
-      --profile-body-bg: #070a12;
+      --avatar-bg: #f5f5f7;
+      --avatar-fg: #000000;
     }
 
     * { box-sizing: border-box; }
@@ -67,7 +63,7 @@
       outline: 2px solid var(--accent);
       outline-offset: 2px;
       box-shadow: 0 0 0 4px var(--focus);
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     .nav {
@@ -129,97 +125,125 @@
 
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
 
-    /* Profile card */
-    .profile-card {
-      margin: 40px 0 12px;
-      border-radius: 22px;
-      overflow: hidden;
+    /* Apple-style personal profile card */
+    .profile {
+      margin: 44px 0 12px;
+      padding: 32px;
+      border-radius: 24px;
+      background: var(--card);
       border: 1px solid var(--hairline);
-      background: var(--profile-body-bg);
+      display: grid;
+      gap: 20px;
     }
 
-    .profile-banner {
-      position: relative;
-      padding: 28px 28px 26px;
-      background: var(--banner-bg);
-      color: var(--banner-text);
+    .profile-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
 
-    .profile-banner::after {
-      content: "";
-      position: absolute;
-      right: -36px;
-      bottom: -46px;
-      width: 150px;
-      height: 150px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
-      pointer-events: none;
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 6px;
     }
 
-    .profile-title {
-      position: relative;
-      z-index: 1;
+    .profile h1 {
       margin: 0;
-      font-size: clamp(28px, 4vw, 38px);
+      font-size: clamp(32px, 4.6vw, 44px);
       line-height: 1.08;
       letter-spacing: -0.03em;
-      font-weight: 700;
+      font-weight: 600;
     }
 
-    .profile-role {
-      position: relative;
-      z-index: 1;
+    .profile-sub {
       margin: 6px 0 0;
       font-size: 16px;
-      color: var(--banner-sub);
-      font-weight: 500;
+      color: var(--secondary);
     }
 
-    .profile-avatar {
-      position: relative;
-      z-index: 1;
-      width: 76px;
-      height: 76px;
+    .avatar {
+      width: 68px;
+      height: 68px;
       flex-shrink: 0;
       border-radius: 999px;
       background: var(--avatar-bg);
-      color: #ffffff;
+      color: var(--avatar-fg);
       display: grid;
       place-items: center;
-      font-size: 28px;
-      font-weight: 700;
-      border: 4px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      border: 1px solid var(--hairline);
     }
 
-    .profile-body {
-      padding: 22px 28px 24px;
-      display: grid;
-      gap: 4px;
-    }
-
-    .profile-handle {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+    .profile-bio {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 16px;
+      line-height: 1.6;
       color: var(--text);
     }
 
-    .profile-fullname {
-      font-size: 16px;
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
       color: var(--secondary);
+    }
+
+    .handle-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .handle {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 980px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding: 28px 0 8px;
+      padding: 32px 0 8px;
       font-size: 13px;
       color: var(--secondary);
     }
@@ -343,10 +367,8 @@
     footer a:hover { color: var(--text); }
 
     @media (max-width: 600px) {
-      .profile-card { margin: 24px 0 8px; }
-      .profile-banner { padding: 22px 20px; }
-      .profile-body { padding: 18px 20px 20px; }
-      .profile-avatar { width: 64px; height: 64px; font-size: 24px; }
+      .profile { margin: 24px 0 8px; padding: 22px; border-radius: 20px; }
+      .avatar { width: 56px; height: 56px; font-size: 20px; }
       .nav-links { gap: 12px; }
     }
   </style>
@@ -365,17 +387,30 @@
   </nav>
 
   <div class="wrap">
-    <section class="profile-card" aria-label="Profil">
-      <div class="profile-banner">
+    <section class="profile" aria-label="Profil">
+      <div class="profile-top">
         <div>
-          <h1 class="profile-title">Vohid</h1>
-          <p class="profile-role">Backend &amp; Android developer</p>
+          <div class="eyebrow">Personal Engineering Log</div>
+          <h1>Muhammadamin Vohid</h1>
+          <p class="profile-sub">Backend &amp; Android developer</p>
         </div>
-        <div class="profile-avatar" aria-hidden="true">V</div>
+        <div class="avatar" aria-hidden="true">MV</div>
       </div>
-      <div class="profile-body">
-        <div class="profile-handle">@mmVohid</div>
-        <div class="profile-fullname">Muhammadamin Vohid</div>
+
+      <p class="profile-bio">
+        Arxitektura, ma’lumotlar bazalari, API ishonchliligi va kundalik muhandislik qaydlarini shu yerda jamlayman.
+      </p>
+
+      <div class="profile-meta">
+        <div class="handle-group">
+          <span class="handle">@mmVohid</span>
+          <span>·</span>
+          <span>Markdown-first notes</span>
+        </div>
+        <div class="pills">
+          <a class="pill" href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="pill" href="/feed.xml">RSS Feed</a>
+        </div>
       </div>
     </section>
 
