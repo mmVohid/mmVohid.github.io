@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vohid</title>
-  <meta name="description" content="Backend dasturchi" />
+  <title>mmVohid — Backend Notes</title>
+  <meta name="description" content="Distributed systems, databases, API dizayni va production postmortems." />
   <link rel="canonical" href="https://mmvohid.github.io/" />
-  <link rel="alternate" type="application/rss+xml" title="Vohid RSS" href="/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Vohid" />
-  <meta property="og:description" content="Backend dasturchi" />
+  <meta property="og:title" content="mmVohid — Backend Notes" />
+  <meta property="og:description" content="Distributed systems, databases, API dizayni va production postmortems." />
   <meta property="og:url" content="https://mmvohid.github.io/" />
 
   <style>
@@ -37,7 +37,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -46,11 +45,13 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       line-height: 1.6;
     }
 
-    /* Sticky frosted navigation bar */
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
     .nav {
       position: sticky;
       top: 0;
@@ -89,7 +90,6 @@
     .nav-links a {
       color: var(--secondary);
       text-decoration: none;
-      transition: color 0.15s ease;
     }
 
     .nav-links a:hover { color: var(--text); }
@@ -103,7 +103,6 @@
       padding: 5px 11px;
       border-radius: 980px;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
     .theme-toggle:hover { background: var(--surface); }
@@ -114,9 +113,8 @@
       padding: 0 22px;
     }
 
-    /* Editorial hero */
     .hero {
-      padding: 76px 0 56px;
+      padding: 72px 0 52px;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -131,7 +129,7 @@
 
     .hero h1 {
       margin: 0 0 16px;
-      font-size: clamp(36px, 5.4vw, 56px);
+      font-size: clamp(36px, 5.4vw, 54px);
       line-height: 1.06;
       letter-spacing: -0.03em;
       font-weight: 600;
@@ -139,14 +137,12 @@
 
     .hero p {
       margin: 0;
-      max-width: 56ch;
-      font-size: 19px;
-      line-height: 1.48;
+      max-width: 58ch;
+      font-size: 18px;
+      line-height: 1.5;
       color: var(--secondary);
-      font-weight: 400;
     }
 
-    /* Filter bar */
     .toolbar {
       padding: 28px 0 20px;
       display: flex;
@@ -164,7 +160,6 @@
       color: var(--text);
       font-size: 15px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .search:focus {
@@ -187,7 +182,6 @@
       padding: 6px 14px;
       border-radius: 980px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .tag:hover { color: var(--text); }
@@ -197,9 +191,6 @@
       color: var(--bg);
       font-weight: 500;
     }
-
-    /* Post list */
-    .posts { margin-top: 8px; }
 
     .post {
       padding: 32px 0;
@@ -211,13 +202,12 @@
     .post-meta {
       font-size: 13px;
       color: var(--secondary);
-      letter-spacing: 0.01em;
     }
 
     .post h2 {
       margin: 0;
-      font-size: 26px;
-      line-height: 1.2;
+      font-size: 25px;
+      line-height: 1.22;
       letter-spacing: -0.02em;
       font-weight: 600;
     }
@@ -234,7 +224,7 @@
       font-size: 16px;
       line-height: 1.55;
       color: var(--secondary);
-      max-width: 62ch;
+      max-width: 64ch;
     }
 
     .read-link {
@@ -283,23 +273,23 @@
 
   <div class="wrap">
     <section class="hero">
-      <div class="eyebrow">Shaxsiy nashr</div>
-      <h1>Iqtisod, tahlil va tiniq fikrlar.</h1>
-      <p>Kundalik kuzatuvlar, qaror qabul qilish mantiqi va texnik yechimlar haqida ortiqcha bezaksiz qisqa maqolalar.</p>
+      <div class="eyebrow">Backend Engineering Log</div>
+      <h1>Systems, APIs va ishonchlilik.</h1>
+      <p>Ma’lumotlar bazasi indekslari, navbatlar, keshlash, xato tahlillari va ishlab chiqarishdagi amaliy yechimlar.</p>
     </section>
 
     <section class="toolbar">
-      <input id="search" class="search" type="search" placeholder="Maqolalarni qidirish" />
+      <input id="search" class="search" type="search" placeholder="SQL, API, queue yoki teg bo‘yicha qidirish" />
       <div id="tags" class="tags"></div>
     </section>
 
     <main id="posts" class="posts"></main>
 
     <footer>
-      <span>Copyright © 2026 mmVohid. Barcha huquqlar himoyalangan.</span>
+      <span>Copyright © 2026 mmVohid</span>
       <div style="display:flex; gap:18px;">
-        <a href="/feed.xml">RSS Feed</a>
-        <a href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
   </div>
@@ -326,7 +316,7 @@
     }
 
     let posts = [];
-    let activeTag = "Barchasi";
+    let activeTag = "all";
 
     async function load() {
       const res = await fetch("/posts.json");
@@ -336,7 +326,7 @@
     }
 
     function renderTags() {
-      const tags = ["Barchasi", ...new Set(posts.flatMap(p => p.tags || []))];
+      const tags = ["all", ...new Set(posts.flatMap(p => p.tags || []))];
       const el = document.getElementById("tags");
       el.innerHTML = tags.map(t =>
         `<button class="tag ${t === activeTag ? "active" : ""}" data-tag="${t}">${t}</button>`
@@ -353,10 +343,11 @@
     function renderPosts() {
       const q = document.getElementById("search").value.trim().toLowerCase();
       const filtered = posts.filter(p => {
-        const tagOk = activeTag === "Barchasi" || (p.tags || []).includes(activeTag);
+        const tagOk = activeTag === "all" || (p.tags || []).includes(activeTag);
         const textOk = !q ||
           p.title.toLowerCase().includes(q) ||
-          p.summary.toLowerCase().includes(q);
+          p.summary.toLowerCase().includes(q) ||
+          (p.tags || []).some(t => t.toLowerCase().includes(q));
         return tagOk && textOk;
       });
 
@@ -368,10 +359,10 @@
 
       container.innerHTML = filtered.map(p => `
         <article class="post">
-          <div class="post-meta">${p.date} · ${readMinutes(p.content)} daqiqa · ${(p.tags || []).join(" / ")}</div>
+          <div class="post-meta">${p.date} · ${readMinutes(p.content)} min read · ${(p.tags || []).join(" / ")}</div>
           <h2><a href="/post.html?id=${encodeURIComponent(p.id)}">${p.title}</a></h2>
           <p class="post-summary">${p.summary}</p>
-          <a class="read-link" href="/post.html?id=${encodeURIComponent(p.id)}">O‘qish ›</a>
+          <a class="read-link" href="/post.html?id=${encodeURIComponent(p.id)}">Read note ›</a>
         </article>
       `).join("");
     }
