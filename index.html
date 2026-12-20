@@ -3,219 +3,381 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VohidBlog</title>
-  <meta name="description" content="Iqtisod, tahlil, texnologiya va shaxsiy tajribalar haqida qisqa va lo‘nda qaydlar." />
+  <title>Vohid</title>
+  <meta name="description" content="Backend dasturchi" />
   <link rel="canonical" href="https://mmvohid.github.io/" />
-  <link rel="alternate" type="application/rss+xml" title="Vohid Blog RSS" href="/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Vohid RSS" href="/feed.xml" />
 
-  <!-- Open Graph / Telegram & LinkedIn kartalari -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Vohid — Mini Blog" />
-  <meta property="og:description" content="Iqtisod, tahlil, texnologiya va shaxsiy tajribalar haqida qaydlar." />
+  <meta property="og:title" content="Vohid" />
+  <meta property="og:description" content="Backend dasturchi" />
   <meta property="og:url" content="https://mmvohid.github.io/" />
 
   <style>
     :root {
       --bg: #ffffff;
-      --text: #1a1a1a;
-      --muted: #595959;
-      --border: #e5e5e5;
-      --card: #f8f9fa;
-      --accent: #0056b3;
+      --surface: #f5f5f7;
+      --nav-bg: rgba(255, 255, 255, 0.78);
+      --text: #1d1d1f;
+      --secondary: #6e6e73;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
     }
+
     [data-theme="dark"] {
-      --bg: #121212;
-      --text: #e6e6e6;
-      --muted: #a0a0a0;
-      --border: #2c2c2c;
-      --card: #1c1c1c;
-      --accent: #66b0ff;
+      --bg: #000000;
+      --surface: #161617;
+      --nav-bg: rgba(0, 0, 0, 0.76);
+      --text: #f5f5f7;
+      --secondary: #86868b;
+      --hairline: rgba(255, 255, 255, 0.14);
+      --accent: #2997ff;
+      --accent-hover: #409cff;
     }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      transition: background 0.2s, color 0.2s;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
     }
-    .container {
-      max-width: 68ch; /* 65-75 belgi o'qish kengligi */
+
+    /* Sticky frosted navigation bar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 2rem 1.25rem;
-    }
-    header {
+      padding: 0 22px;
+      height: 52px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 1.5rem;
+      justify-content: space-between;
     }
-    header h1 { margin: 0; font-size: 1.5rem; }
-    .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
-    button.theme-btn {
-      background: var(--card);
+
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.75rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.9rem;
+      text-decoration: none;
     }
-    .intro { color: var(--muted); margin-bottom: 1.5rem; }
-    .controls {
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .theme-toggle:hover { background: var(--surface); }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Editorial hero */
+    .hero {
+      padding: 76px 0 56px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5.4vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 56ch;
+      font-size: 19px;
+      line-height: 1.48;
+      color: var(--secondary);
+      font-weight: 400;
+    }
+
+    /* Filter bar */
+    .toolbar {
+      padding: 28px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search {
+      width: 100%;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+    }
+
+    .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
+      gap: 8px;
     }
-    .search-input {
-      width: 100%;
-      padding: 0.6rem 0.85rem;
-      margin-bottom: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    .tag-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
+
+    .tag {
+      appearance: none;
+      border: none;
+      background: var(--surface);
+      color: var(--secondary);
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 980px;
       cursor: pointer;
-      font-size: 0.85rem;
+      transition: all 0.15s ease;
     }
-    .tag-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+
+    .tag:hover { color: var(--text); }
+
+    .tag.active {
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 500;
     }
-    article.post-item {
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
+
+    /* Post list */
+    .posts { margin-top: 8px; }
+
+    .post {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      gap: 8px;
     }
-    article.post-item h2 { margin: 0 0 0.4rem; font-size: 1.25rem; }
-    article.post-item a { color: var(--text); text-decoration: none; }
-    article.post-item a:hover { color: var(--accent); }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+    .post-meta {
+      font-size: 13px;
+      color: var(--secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .post h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .post h2 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .post h2 a:hover { color: var(--accent); }
+
+    .post-summary {
+      margin: 2px 0 6px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--secondary);
+      max-width: 62ch;
+    }
+
+    .read-link {
+      font-size: 15px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    .read-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--muted);
+      padding: 56px 0 64px;
+      font-size: 12px;
+      color: var(--secondary);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 16px;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+
+    footer a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Vohid</h1>
-      <div class="nav-actions">
-        <a href="/feed.xml" style="color: var(--muted); text-decoration: none; font-size: 0.9rem;">RSS</a>
-        <button class="theme-btn" id="themeToggle" aria-label="Mavzuni almashtirish">Mavzu</button>
+  <nav class="nav" aria-label="Asosiy navigatsiya">
+    <div class="nav-inner">
+      <a class="brand" href="/">mmVohid</a>
+      <div class="nav-links">
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-toggle" id="themeBtn" type="button">Dark</button>
       </div>
-    </header>
+    </div>
+  </nav>
 
-    <p class="intro">
-      Salom! Bu mening shaxsiy mini-blogim. Bu yerda iqtisodiy kuzatuvlar, tahlillar, texnologiya va foydali tajribalar haqida qisqa qaydlar ulashaman.
-    </p>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Shaxsiy nashr</div>
+      <h1>Iqtisod, tahlil va tiniq fikrlar.</h1>
+      <p>Kundalik kuzatuvlar, qaror qabul qilish mantiqi va texnik yechimlar haqida ortiqcha bezaksiz qisqa maqolalar.</p>
+    </section>
 
-    <input type="search" id="searchInput" class="search-input" placeholder="Maqolalar bo‘yicha qidirish..." />
-    <div class="controls" id="tagContainer"></div>
+    <section class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Maqolalarni qidirish" />
+      <div id="tags" class="tags"></div>
+    </section>
 
-    <main id="postList"></main>
+    <main id="posts" class="posts"></main>
 
     <footer>
-      <span>© 2026 mmVohid</span>
-      <div>
-        <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a> ·
+      <span>Copyright © 2026 mmVohid. Barcha huquqlar himoyalangan.</span>
+      <div style="display:flex; gap:18px;">
+        <a href="/feed.xml">RSS Feed</a>
         <a href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram</a>
       </div>
     </footer>
   </div>
 
   <script>
-    // Dark/Light mavzu boshqaruvi
     const root = document.documentElement;
-    const savedTheme = localStorage.getItem("theme") ||
+    const btn = document.getElementById("themeBtn");
+    const initialTheme = localStorage.getItem("theme") ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    root.setAttribute("data-theme", savedTheme);
 
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+      btn.textContent = theme === "dark" ? "Light" : "Dark";
+    }
+    applyTheme(initialTheme);
+    btn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // O'qish vaqtini hisoblash
-    function calcReadTime(html) {
-      const text = html.replace(/<[^>]*>/g, " ").trim();
-      const words = text ? text.split(/\s+/).length : 0;
+    function readMinutes(html) {
+      const words = html.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
       return Math.max(1, Math.ceil(words / 180));
     }
 
-    let allPosts = [];
+    let posts = [];
     let activeTag = "Barchasi";
 
-    async function init() {
+    async function load() {
       const res = await fetch("/posts.json");
-      allPosts = await res.json();
+      posts = await res.json();
       renderTags();
       renderPosts();
     }
 
     function renderTags() {
-      const tags = ["Barchasi", ...new Set(allPosts.flatMap(p => p.tags))];
-      const container = document.getElementById("tagContainer");
-      container.innerHTML = tags.map(t =>
-        `<button class="tag-btn ${t === activeTag ? "active" : ""}" onclick="selectTag('${t}')">${t}</button>`
+      const tags = ["Barchasi", ...new Set(posts.flatMap(p => p.tags || []))];
+      const el = document.getElementById("tags");
+      el.innerHTML = tags.map(t =>
+        `<button class="tag ${t === activeTag ? "active" : ""}" data-tag="${t}">${t}</button>`
       ).join("");
-    }
-
-    function selectTag(tag) {
-      activeTag = tag;
-      renderTags();
-      renderPosts();
+      el.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => {
+          activeTag = b.dataset.tag;
+          renderTags();
+          renderPosts();
+        });
+      });
     }
 
     function renderPosts() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = allPosts.filter(p => {
-        const matchTag = activeTag === "Barchasi" || p.tags.includes(activeTag);
-        const matchText = p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q);
-        return matchTag && matchText;
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const filtered = posts.filter(p => {
+        const tagOk = activeTag === "Barchasi" || (p.tags || []).includes(activeTag);
+        const textOk = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q);
+        return tagOk && textOk;
       });
 
-      const list = document.getElementById("postList");
+      const container = document.getElementById("posts");
       if (!filtered.length) {
-        list.innerHTML = "<p style='color: var(--muted)'>Mos maqola topilmadi.</p>";
+        container.innerHTML = `<p style="color:var(--secondary); padding:32px 0;">Mos yozuv topilmadi.</p>`;
         return;
       }
 
-      list.innerHTML = filtered.map(p => `
-        <article class="post-item">
+      container.innerHTML = filtered.map(p => `
+        <article class="post">
+          <div class="post-meta">${p.date} · ${readMinutes(p.content)} daqiqa · ${(p.tags || []).join(" / ")}</div>
           <h2><a href="/post.html?id=${encodeURIComponent(p.id)}">${p.title}</a></h2>
-          <div class="meta">
-            ${p.date} · ${calcReadTime(p.content)} daqiqa o‘qish · #${p.tags.join(" #")}
-          </div>
-          <p style="margin: 0;">${p.summary}</p>
+          <p class="post-summary">${p.summary}</p>
+          <a class="read-link" href="/post.html?id=${encodeURIComponent(p.id)}">O‘qish ›</a>
         </article>
       `).join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderPosts);
-    init();
+    document.getElementById("search").addEventListener("input", renderPosts);
+    load();
   </script>
 </body>
 </html>
