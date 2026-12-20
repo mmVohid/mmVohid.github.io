@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maqola — mmVohid</title>
-  <meta name="description" content="mmVohid mini-blogidagi maqola" />
+  <title>Note — mmVohid</title>
+  <meta name="description" content="mmVohid backend note" />
   <style>
     :root {
       --bg: #ffffff;
@@ -33,6 +33,7 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.72;
     }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .nav {
       position: sticky;
       top: 0;
@@ -52,36 +53,23 @@
       font-size: 14px;
     }
     .nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
-    .article-wrap {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 64px 22px 96px;
-    }
-    .meta {
-      font-size: 13px;
-      color: var(--secondary);
-      margin-bottom: 14px;
-    }
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 60px 22px 96px; }
+    .meta { font-size: 13px; color: var(--secondary); margin-bottom: 14px; }
     h1 {
       margin: 0 0 28px;
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.09;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.1;
       letter-spacing: -0.03em;
       font-weight: 600;
     }
-    .body p { font-size: 18px; margin: 0 0 20px; }
-    .body h2 {
-      font-size: 26px;
-      letter-spacing: -0.02em;
-      margin: 40px 0 14px;
-      font-weight: 600;
-    }
+    .body p { font-size: 17px; margin: 0 0 18px; }
+    .body h2 { font-size: 25px; letter-spacing: -0.02em; margin: 38px 0 12px; font-weight: 600; }
+    .body h3 { font-size: 20px; margin: 28px 0 10px; font-weight: 600; }
     blockquote {
-      margin: 32px 0;
-      padding: 4px 0 4px 20px;
+      margin: 28px 0;
+      padding: 4px 0 4px 18px;
       border-left: 2px solid var(--hairline);
       color: var(--secondary);
-      font-size: 19px;
     }
     pre {
       position: relative;
@@ -92,6 +80,13 @@
       overflow-x: auto;
       font-size: 14px;
       line-height: 1.55;
+    }
+    :not(pre) > code {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
     }
     .copy {
       position: absolute;
@@ -110,7 +105,7 @@
 <body>
   <nav class="nav">
     <div class="nav-inner">
-      <a href="/">‹ Qaydlar</a>
+      <a href="./">‹ Notes</a>
       <span style="color:var(--secondary); font-size:13px;">mmVohid</span>
     </div>
   </nav>
@@ -122,23 +117,72 @@
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
 
+    function esc(s) {
+      return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function inlineMd(s) {
+      return esc(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    }
+
+    function renderMd(md) {
+      const clean = md.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "");
+      const lines = clean.split("\n");
+      let html = "", inCode = false, codeBuf = [], inList = false, title = "";
+
+      const flushList = () => { if (inList) { html += "</ul>"; inList = false; } };
+
+      for (const line of lines) {
+        if (line.startsWith("```")) {
+          flushList();
+          if (!inCode) { inCode = true; codeBuf = []; }
+          else {
+            html += `<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`;
+            inCode = false;
+          }
+          continue;
+        }
+        if (inCode) { codeBuf.push(line); continue; }
+
+        if (/^#\s+/.test(line)) { flushList(); title = line.replace(/^#\s+/, "").trim(); continue; }
+        if (/^###\s+/.test(line)) { flushList(); html += `<h3>${inlineMd(line.replace(/^###\s+/, ""))}</h3>`; continue; }
+        if (/^##\s+/.test(line)) { flushList(); html += `<h2>${inlineMd(line.replace(/^##\s+/, ""))}</h2>`; continue; }
+        if (/^>\s?/.test(line)) { flushList(); html += `<blockquote>${inlineMd(line.replace(/^>\s?/, ""))}</blockquote>`; continue; }
+        if (/^[-*]\s+/.test(line)) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${inlineMd(line.replace(/^[-*]\s+/, ""))}</li>`;
+          continue;
+        }
+        flushList();
+        if (line.trim()) html += `<p>${inlineMd(line.trim())}</p>`;
+      }
+      flushList();
+      return { title, html };
+    }
+
     async function init() {
-      const id = new URLSearchParams(location.search).get("id");
-      const res = await fetch("/posts.json");
-      const posts = await res.json();
-      const post = posts.find(p => p.id === id);
-      if (!post) { location.href = "/404.html"; return; }
+      const file = new URLSearchParams(location.search).get("file");
+      if (!file || !/^[\w.-]+\.md$/.test(file)) { location.href = "./404.html"; return; }
 
-      document.title = `${post.title} — mmVohid`;
-      document.querySelector('meta[name="description"]').setAttribute("content", post.summary);
+      const res = await fetch(`./posts/${encodeURIComponent(file)}`, { cache: "no-store" });
+      if (!res.ok) { location.href = "./404.html"; return; }
 
-      const words = post.content.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+      const raw = await res.text();
+      const { title, html } = renderMd(raw);
+      const finalTitle = title || file;
+      document.title = `${finalTitle} — mmVohid`;
+
+      const words = raw.trim().split(/\s+/).filter(Boolean).length;
       const mins = Math.max(1, Math.ceil(words / 180));
+      const dateMatch = file.match(/^(\d{4}-\d{2}-\d{2})-/);
 
       document.getElementById("content").innerHTML = `
-        <div class="meta">${post.date} · Yangilandi ${post.updated || post.date} · ${mins} daqiqa o‘qish</div>
-        <h1>${post.title}</h1>
-        <div class="body">${post.content}</div>
+        <div class="meta">${dateMatch ? dateMatch[1] : ""} · ${mins} min read · ${esc(file)}</div>
+        <h1>${esc(finalTitle)}</h1>
+        <div class="body">${html}</div>
       `;
 
       document.querySelectorAll("pre").forEach(pre => {
@@ -146,8 +190,8 @@
         b.className = "copy";
         b.textContent = "Nusxa";
         b.onclick = () => {
-          const text = pre.innerText.replace(/\n?Nusxa$/, "").trim();
-          navigator.clipboard.writeText(text);
+          const codeEl = pre.querySelector("code");
+          navigator.clipboard.writeText(codeEl ? codeEl.textContent : "");
           b.textContent = "Nusxalandi";
           setTimeout(() => (b.textContent = "Nusxa"), 1400);
         };
