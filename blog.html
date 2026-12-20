@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — mmVohid</title>
+  <meta name="description" content="mmVohid backend va muhandislik qaydlari" />
+  <link rel="canonical" href="https://mmvohid.github.io/blog.html" />
+  <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --nav-bg: rgba(255, 255, 255, 0.78);
+      --text: #1d1d1f;
+      --secondary: #6e6e73;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --badge-bg: rgba(0, 0, 0, 0.05);
+      --focus: rgba(0, 113, 227, 0.35);
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #161617;
+      --nav-bg: rgba(0, 0, 0, 0.76);
+      --text: #f5f5f7;
+      --secondary: #86868b;
+      --hairline: rgba(255, 255, 255, 0.14);
+      --accent: #2997ff;
+      --accent-hover: #409cff;
+      --badge-bg: rgba(255, 255, 255, 0.09);
+      --focus: rgba(41, 151, 255, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--focus);
+      border-radius: 8px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 980px;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { background: var(--surface); }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+    .head {
+      padding: 56px 0 24px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .head h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+
+    .count {
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .post {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      gap: 8px;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 980px;
+      background: var(--badge-bg);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .post h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .post h2 a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .post h2 a:hover { color: var(--accent); }
+
+    .post-summary {
+      margin: 2px 0 4px;
+      font-size: 16px;
+      line-height: 1.58;
+      color: var(--secondary);
+      max-width: 64ch;
+    }
+
+    .read-link {
+      font-size: 15px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      width: fit-content;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .read-link:hover {
+      color: var(--accent-hover);
+      transform: translateX(2px);
+    }
+
+    .skeleton { padding: 28px 0; border-bottom: 1px solid var(--hairline); }
+    .sk-line {
+      height: 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      animation: pulse 1.3s ease-in-out infinite;
+    }
+    .sk-title { height: 26px; width: 65%; }
+    .sk-meta { width: 32%; height: 12px; }
+    .sk-text { width: 90%; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .state-box {
+      padding: 36px 0;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .retry-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 980px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 56px 0 64px;
+      font-size: 12px;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer a { color: var(--secondary); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Asosiy navigatsiya">
+    <div class="nav-inner">
+      <a class="brand" href="./">‹ mmVohid</a>
+      <div class="nav-links">
+        <a href="/feed.xml">RSS</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-toggle" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <div class="eyebrow">Engineering Log</div>
+        <h1>Blog</h1>
+      </div>
+      <span class="count" id="postCount" aria-live="polite"></span>
+    </header>
+
+    <main id="posts" class="posts" aria-live="polite">
+      <div class="skeleton">
+        <div class="sk-line sk-meta"></div>
+        <div class="sk-line sk-title"></div>
+        <div class="sk-line sk-text"></div>
+      </div>
+      <div class="skeleton">
+        <div class="sk-line sk-meta"></div>
+        <div class="sk-line sk-title"></div>
+        <div class="sk-line sk-text"></div>
+      </div>
+    </main>
+
+    <footer>
+      <span>Copyright © 2026 mmVohid</span>
+      <div style="display:flex; gap:18px;">
+        <a href="./">Profile</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById("themeBtn");
+    const initialTheme = localStorage.getItem("theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+      btn.textContent = theme === "dark" ? "Light" : "Dark";
+    }
+    applyTheme(initialTheme);
+    btn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    function parseFrontmatter(raw) {
+      const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+      const meta = {};
+      let body = raw;
+      if (match) {
+        body = match[2];
+        match[1].split("\n").forEach(line => {
+          const idx = line.indexOf(":");
+          if (idx > -1) {
+            const k = line.slice(0, idx).trim();
+            const v = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+            meta[k] = v;
+          }
+        });
+      }
+      return { meta, body };
+    }
+
+    function parseFileMeta(filename) {
+      const m = filename.match(/^(\d{4}-\d{2}-\d{2})-(.+?)(?:\.(en|uz))?\.md$/);
+      const date = m ? m[1] : "";
+      const slug = m ? m[2] : filename.replace(/\.md$/, "");
+      const lang = m && m[3] ? m[3] : "uz";
+      return { date, slug, lang };
+    }
+
+    function extractTitleAndSummary(body, fallbackSlug) {
+      const lines = body.split("\n");
+      let title = fallbackSlug.replace(/-/g, " ");
+      const textLines = [];
+      for (const line of lines) {
+        const h1 = line.match(/^#\s+(.+)/);
+        if (h1 && title === fallbackSlug.replace(/-/g, " ")) {
+          title = h1[1].trim();
+          continue;
+        }
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("```")) continue;
+        textLines.push(trimmed.replace(/[*_`>#-]/g, ""));
+        if (textLines.join(" ").length > 170) break;
+      }
+      const summary = textLines.join(" ").slice(0, 180).trim();
+      return { title, summary };
+    }
+
+    function readMinutes(text) {
+      const words = text.replace(/[#*`>-]/g, " ").trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.ceil(words / 180));
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    async function load() {
+      const container = document.getElementById("posts");
+      const countEl = document.getElementById("postCount");
+      try {
+        const res = await fetch("./posts/index.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("index fetch failed");
+        const files = await res.json();
+
+        const loaded = await Promise.all(files.map(async (file) => {
+          const mdRes = await fetch(`./posts/${encodeURIComponent(file)}`, { cache: "no-store" });
+          if (!mdRes.ok) return null;
+          const raw = await mdRes.text();
+          const { meta, body } = parseFrontmatter(raw);
+          const fileMeta = parseFileMeta(file);
+          const extracted = extractTitleAndSummary(body, fileMeta.slug);
+          return {
+            file,
+            date: meta.date || fileMeta.date,
+            lang: (meta.lang || fileMeta.lang).toLowerCase(),
+            title: meta.title || extracted.title,
+            summary: meta.description || meta.summary || extracted.summary || "Markdown qayd.",
+            minutes: readMinutes(body)
+          };
+        }));
+
+        const posts = loaded.filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
+        countEl.textContent = posts.length ? `${posts.length} posts` : "";
+
+        if (!posts.length) {
+          container.innerHTML = `<div class="state-box">Hozircha yozuvlar yo‘q.</div>`;
+          return;
+        }
+
+        container.innerHTML = posts.map(p => `
+          <article class="post">
+            <div class="post-meta">
+              <span class="lang-badge">${escapeHtml(p.lang)}</span>
+              <span>${escapeHtml(p.date)}</span>
+              <span>·</span>
+              <span>${p.minutes} min read</span>
+            </div>
+            <h2><a href="./post.html?file=${encodeURIComponent(p.file)}">${escapeHtml(p.title)}</a></h2>
+            <p class="post-summary">${escapeHtml(p.summary)}</p>
+            <a class="read-link" href="./post.html?file=${encodeURIComponent(p.file)}">Read note ›</a>
+          </article>
+        `).join("");
+      } catch {
+        countEl.textContent = "";
+        container.innerHTML = `
+          <div class="state-box">
+            <span>posts/index.json yuklanmadi.</span>
+            <button class="retry-btn" type="button" onclick="load()">Qayta urinish</button>
+          </div>
+        `;
+      }
+    }
+
+    load();
+  </script>
+</body>
+</html>
