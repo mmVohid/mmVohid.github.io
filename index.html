@@ -7,6 +7,7 @@
   <meta name="description" content="Backend va Android dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
   <link rel="canonical" href="https://mmvohid.github.io/" />
   <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111113'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='26' font-weight='600'%3EMV%3C/text%3E%3C/svg%3E" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="mmVohid — Backend qaydlar" />
@@ -18,37 +19,41 @@
     :root {
       --bg: #ffffff;
       --surface: #f5f5f7;
-      --card: rgba(245, 245, 247, 0.88);
+      --card: rgba(245, 245, 247, 0.9);
       --nav-bg: rgba(255, 255, 255, 0.78);
       --text: #1d1d1f;
       --secondary: #6e6e73;
-      --hairline: rgba(0, 0, 0, 0.08);
-      --hairline-strong: rgba(0, 0, 0, 0.24);
+      --hairline: rgba(0, 0, 0, 0.09);
+      --hairline-strong: rgba(0, 0, 0, 0.25);
       --accent: #0071e3;
       --accent-hover: #0077ed;
       --focus: rgba(0, 113, 227, 0.35);
       --dot: rgba(0, 0, 0, 0.055);
-      --glow-1: rgba(0, 113, 227, 0.09);
-      --glow-2: rgba(110, 86, 207, 0.07);
-      --pill-bg: rgba(255, 255, 255, 0.72);
+      --glow-1: rgba(0, 113, 227, 0.085);
+      --glow-2: rgba(110, 86, 207, 0.065);
+      --pill-bg: rgba(255, 255, 255, 0.76);
+      --pill-hover-bg: rgba(0, 0, 0, 0.04);
+      --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     [data-theme="dark"] {
       --bg: #000000;
       --surface: #1c1c1f;
-      --card: rgba(20, 20, 23, 0.88);
+      --card: rgba(22, 22, 26, 0.92);
       --nav-bg: rgba(0, 0, 0, 0.76);
       --text: #f5f5f7;
       --secondary: #98989f;
-      --hairline: rgba(255, 255, 255, 0.15);
-      --hairline-strong: rgba(255, 255, 255, 0.34);
+      --hairline: rgba(255, 255, 255, 0.18);
+      --hairline-strong: rgba(255, 255, 255, 0.38);
       --accent: #2997ff;
       --accent-hover: #409cff;
       --focus: rgba(41, 151, 255, 0.45);
       --dot: rgba(255, 255, 255, 0.06);
       --glow-1: rgba(41, 151, 255, 0.12);
       --glow-2: rgba(139, 92, 246, 0.1);
-      --pill-bg: rgba(255, 255, 255, 0.03);
+      --pill-bg: rgba(255, 255, 255, 0.04);
+      --pill-hover-bg: rgba(255, 255, 255, 0.09);
+      --card-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -65,7 +70,6 @@
       overflow-x: clip;
     }
 
-    /* Minimal ambient background: soft radial glow + subtle dot grid */
     body::before {
       content: "";
       position: fixed;
@@ -141,12 +145,15 @@
       transition: color 0.15s ease;
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] { color: var(--text); }
+
+    .nav-links a[aria-current="page"] { font-weight: 500; }
 
     .theme-toggle {
       appearance: none;
       border: 1px solid var(--hairline);
-      background: transparent;
+      background: var(--pill-bg);
       color: var(--text);
       font-size: 12px;
       padding: 6px 12px;
@@ -155,11 +162,14 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .theme-toggle:hover {
-      background: var(--surface);
+      background: var(--pill-hover-bg);
       border-color: var(--hairline-strong);
     }
 
@@ -183,7 +193,7 @@
       border: 1px solid var(--hairline);
       display: grid;
       gap: clamp(16px, 2.6vw, 22px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+      box-shadow: var(--card-shadow);
     }
 
     .profile-top {
@@ -241,12 +251,36 @@
 
     .profile-bio {
       margin: 0;
-      max-width: 58ch;
+      max-width: 62ch;
       font-size: clamp(15px, 2vw, 16px);
       line-height: 1.65;
       letter-spacing: -0.005em;
       color: var(--text);
     }
+
+    .latest-note {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--pill-bg);
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .latest-note.is-visible { display: flex; }
+
+    .latest-note a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .latest-note a:hover { color: var(--accent); }
 
     .profile-meta {
       display: flex;
@@ -262,12 +296,30 @@
 
     .handle-group {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 8px 10px;
       flex-wrap: wrap;
     }
 
     .handle { font-weight: 600; color: var(--text); }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--pill-bg);
+      color: var(--secondary);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      background: var(--pill-hover-bg);
+      border-color: var(--hairline-strong);
+    }
 
     .pills {
       display: flex;
@@ -295,11 +347,11 @@
       font-size: 13px;
       background: var(--pill-bg);
       border: 1px solid var(--hairline);
-      color: var(--secondary);
+      color: var(--text);
     }
 
     .pill:hover {
-      color: var(--text);
+      background: var(--pill-hover-bg);
       border-color: var(--hairline-strong);
       transform: translateY(-1px);
     }
@@ -353,6 +405,7 @@
       html { scroll-behavior: auto; }
       .nav-links a,
       .theme-toggle,
+      .copy-btn,
       .pill,
       .readblog-link {
         transition: none;
@@ -367,13 +420,16 @@
 <body>
   <nav class="nav" aria-label="Asosiy navigatsiya">
     <div class="nav-inner">
-      <a class="brand" href="./">mmVohid</a>
+      <a class="brand" href="./" aria-current="page">mmVohid</a>
       <div class="nav-links">
         <a href="./blog.html">Blog</a>
         <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sayt xaritasi</a>
         <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-toggle" id="themeBtn" type="button">Tungi</button>
+        <button class="theme-toggle" id="themeBtn" type="button" aria-label="Mavzuni almashtirish">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Tungi</span>
+        </button>
       </div>
     </div>
   </nav>
@@ -393,12 +449,18 @@
       </div>
 
       <p class="profile-bio">
-        Xizmatlar arxitekturasi, ma’lumotlar bazalari, API ishonchliligi va kundalik muhandislik tajribalaridan qisqa qaydlar.
+        Xizmatlar arxitekturasi, ma’lumotlar bazalari, API ishonchliligi va kundalik muhandislik tajribalaridan qisqa, amaliy qaydlar.
       </p>
+
+      <div class="latest-note" id="latestNote" aria-live="polite">
+        <span id="latestMeta">So‘nggi qayd</span>
+        <a id="latestLink" href="./blog.html"></a>
+      </div>
 
       <div class="profile-meta">
         <div class="handle-group">
           <span class="handle">@mmVohid</span>
+          <button class="copy-btn" id="copyHandleBtn" type="button">Nusxalash</button>
           <span>·</span>
           <span>Markdown qaydlar</span>
         </div>
@@ -422,18 +484,64 @@
   <script>
     const root = document.documentElement;
     const btn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
     const initialTheme = localStorage.getItem("theme") ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
     function applyTheme(theme) {
       root.setAttribute("data-theme", theme);
       localStorage.setItem("theme", theme);
-      btn.textContent = theme === "dark" ? "Kunduzgi" : "Tungi";
+      const isDark = theme === "dark";
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      themeLabel.textContent = isDark ? "Kunduzgi" : "Tungi";
     }
     applyTheme(initialTheme);
     btn.addEventListener("click", () => {
       applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
+
+    const copyBtn = document.getElementById("copyHandleBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("@mmVohid");
+        copyBtn.textContent = "Nusxalandi";
+        setTimeout(() => { copyBtn.textContent = "Nusxalash"; }, 1600);
+      } catch {
+        copyBtn.textContent = "Xato";
+        setTimeout(() => { copyBtn.textContent = "Nusxalash"; }, 1600);
+      }
+    });
+
+    async function loadLatestNote() {
+      try {
+        const res = await fetch("./posts/index.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.posts || []);
+        if (!items.length) return;
+
+        const first = items[0];
+        const file = typeof first === "string" ? first : first.file;
+        const date = typeof first === "string" ? (first.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] : first.date;
+        const title = typeof first === "string"
+          ? first.replace(/^\d{4}-\d{2}-\d{2}-|\.(uz|en)?\.md$/g, "").replace(/-/g, " ")
+          : (first.title || file);
+
+        const latestNote = document.getElementById("latestNote");
+        const latestMeta = document.getElementById("latestMeta");
+        const latestLink = document.getElementById("latestLink");
+
+        latestMeta.textContent = date ? `So‘nggi qayd · ${date}` : "So‘nggi qayd";
+        latestLink.textContent = `${title} ›`;
+        latestLink.href = `./post.html?file=${encodeURIComponent(file)}`;
+        latestNote.classList.add("is-visible");
+      } catch {
+        // Silent fallback to keep minimal profile clean
+      }
+    }
+
+    loadLatestNote();
   </script>
 </body>
 </html>
