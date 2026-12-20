@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mmVohid — Backend Notes</title>
+  <title>mmVohid</title>
   <meta name="description" content="Backend devoloper" />
   <link rel="canonical" href="https://mmvohid.github.io/" />
   <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
@@ -136,46 +136,6 @@
       color: var(--secondary);
     }
 
-    .toolbar {
-      padding: 28px 0 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .search {
-      width: 100%;
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-    }
-
-    .search:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
-    }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .tag {
-      appearance: none;
-      border: none;
-      background: var(--surface);
-      color: var(--secondary);
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 980px;
-      cursor: pointer;
-    }
-
-    .tag:hover { color: var(--text); }
-    .tag.active { background: var(--text); color: var(--bg); font-weight: 500; }
-
     .post {
       padding: 32px 0;
       border-bottom: 1px solid var(--hairline);
@@ -246,14 +206,9 @@
 
   <div class="wrap">
     <section class="hero">
-      <div class="eyebrow">Backend Engineering Log</div>
+      <div class="eyebrow">Backend Engineering</div>
       <h1>Backend devoloper.</h1>
-      <p>Notions</p>
-    </section>
-
-    <section class="toolbar">
-      <input id="search" class="search" type="search" placeholder="Sarlavha, til (uz/en) yoki fayl nomi bo‘yicha qidirish" />
-      <div id="tags" class="tags"></div>
+      <p>Notes</p>
     </section>
 
     <main id="posts" class="posts"><p style="color:var(--secondary); padding:24px 0;">Yuklanmoqda…</p></main>
@@ -334,7 +289,6 @@
     }
 
     let posts = [];
-    let activeLang = "all";
 
     async function load() {
       const res = await fetch("./posts/index.json", { cache: "no-store" });
@@ -358,45 +312,19 @@
       }));
 
       posts = loaded.filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
-      renderTags();
       renderPosts();
     }
 
-    function renderTags() {
-      const langs = ["all", ...new Set(posts.map(p => p.lang))];
-      const el = document.getElementById("tags");
-      el.innerHTML = langs.map(l =>
-        `<button class="tag ${l === activeLang ? "active" : ""}" data-lang="${l}">${l}</button>`
-      ).join("");
-      el.querySelectorAll("button").forEach(b => {
-        b.addEventListener("click", () => {
-          activeLang = b.dataset.lang;
-          renderTags();
-          renderPosts();
-        });
-      });
-    }
-
     function renderPosts() {
-      const q = document.getElementById("search").value.trim().toLowerCase();
-      const filtered = posts.filter(p => {
-        const langOk = activeLang === "all" || p.lang === activeLang;
-        const textOk = !q ||
-          p.title.toLowerCase().includes(q) ||
-          p.summary.toLowerCase().includes(q) ||
-          p.file.toLowerCase().includes(q);
-        return langOk && textOk;
-      });
-
       const container = document.getElementById("posts");
-      if (!filtered.length) {
-        container.innerHTML = `<p style="color:var(--secondary); padding:32px 0;">Mos yozuv topilmadi.</p>`;
+      if (!posts.length) {
+        container.innerHTML = `<p style="color:var(--secondary); padding:32px 0;">Yozuv topilmadi.</p>`;
         return;
       }
 
-      container.innerHTML = filtered.map(p => `
+      container.innerHTML = posts.map(p => `
         <article class="post">
-          <div class="post-meta">${p.date} ·${p.minutes} min read · ${p.lang}</div>
+          <div class="post-meta">${p.date} · ${p.minutes} min read · ${p.lang}</div>
           <h2><a href="./post.html?file=${encodeURIComponent(p.file)}">${escapeHtml(p.title)}</a></h2>
           <p class="post-summary">${escapeHtml(p.summary)}</p>
           <a class="read-link" href="./post.html?file=${encodeURIComponent(p.file)}">Read note ›</a>
@@ -408,7 +336,6 @@
       return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    document.getElementById("search").addEventListener("input", renderPosts);
     load().catch(() => {
       document.getElementById("posts").innerHTML =
         `<p style="color:var(--secondary); padding:32px 0;">posts/index.json yuklanmadi.</p>`;
