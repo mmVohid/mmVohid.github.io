@@ -361,7 +361,10 @@
         }
         const trimmed = line.trim();
         if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("```")) continue;
-        textLines.push(trimmed.replace(/[*_`>#-]/g, ""));
+        textLines.push(trimmed
+          .replace(/^(>|[-*]|\d+\.)\s+/, "")
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+          .replace(/[*`]/g, ""));
         if (textLines.join(" ").length > 170) break;
       }
       const summary = textLines.join(" ").slice(0, 180).trim();

@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>mmVohid — Backend Notes</title>
+    <title>mmVohid — Backend qaydlar</title>
     <link>https://mmvohid.github.io/</link>
-    <description>Distributed systems, databases, API dizayni va production postmortems.</description>
+    <description>Backend va muhandislik qaydlari.</description>
     <language>uz</language>
     <item>
-      <title>2026-12-20-tavsiya.md</title>
+      <title>Avtomatlashtiring</title>
       <link>https://mmvohid.github.io/post.html?file=2026-12-20-tavsiya.md</link>
+      <guid>https://mmvohid.github.io/post.html?file=2026-12-20-tavsiya.md</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0500</pubDate>
     </item>
     <item>
-      <title>2026-12-15-v-port.md</title>
+      <title>V-Port: serversiz yuklagich qanday ishlaydi</title>
       <link>https://mmvohid.github.io/post.html?file=2026-12-15-v-port.md</link>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 +0500</pubDate>
-    </item>
-    <item>
-      <title>2026-12-15-v-port.en.md</title>
-      <link>https://mmvohid.github.io/post.html?file=2026-12-15-v-port.en.md</link>
+      <guid>https://mmvohid.github.io/post.html?file=2026-12-15-v-port.md</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0500</pubDate>
     </item>
   </channel>
