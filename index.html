@@ -30,7 +30,7 @@ nav{display:flex;gap:8px;align-items:center}
 nav a,nav button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;text-decoration:none;font-size:14px}
 nav button{border:1px solid var(--ln);border-radius:10px}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;padding:56px 0}
-h1{font-size:clamp(36px,6vw,52px);line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:0 0 12px}
+h1{font-size:clamp(28px,8.5vw,44px);overflow-wrap:anywhere;line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:0 0 12px}
 .sub{color:var(--sub);margin:0 0 24px}
 #tabs button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:0 14px;border:0;border-bottom:1px solid var(--ln);text-align:left}
 #tabs small,.req{font:12px ui-monospace,Consolas,monospace}
@@ -41,9 +41,6 @@ h1{font-size:clamp(36px,6vw,52px);line-height:1.02;letter-spacing:-.04em;font-we
 .req b{color:var(--ac);font-weight:600}
 pre{margin:0;padding:16px;font:13px/1.9 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .k{color:var(--sub)}.s{color:var(--st)}
-#about{border-top:1px solid var(--ln);padding:48px 0}
-h2{font-size:26px;letter-spacing:-.02em;margin:0 0 16px}
-#about p{max-width:62ch;margin:0 0 14px}
 footer{border-top:1px solid var(--ln);padding:24px 0 40px;color:var(--sub);font-size:14px}
 </style>
 </head>
@@ -63,15 +60,9 @@ footer{border-top:1px solid var(--ln);padding:24px 0 40px;color:var(--sub);font-
 </div>
 <script>
 const T={
-uz:{sub:"Backend dasturchi ",aboutNav:"Haqimda",aboutTitle:"Men haqimda",map:"Sayt xaritasi",
-a1:"Ismim Muhammadamin Muhammadkomilov, Backend dasturlash bilan shug‘ullanaman.",
-a2:"V-Port nomli ochiq kodli yuklagich yozganman: u reklamasiz, ro‘yxatdan o‘tishsiz va serversiz ishlaydi.",
-a3:"Bu saytda qilgan ishlarim va o‘rganganlarim haqida yozib boraman.",
+uz:{sub:"Backend dasturchi ",map:"Sayt xaritasi",
 tabs:["Men haqimda","Loyihalar","Postlar","Aloqa"],paths:["/men","/loyihalar","/postlar","/aloqa"],keys:["ism","rol","shahar","nomi","kod"],role:"backend dasturchi",city:"Toshkent",theme:["Tungi rejim","Kunduzgi rejim"]},
-en:{sub:"Backend developer, Tashkent",aboutNav:"About",aboutTitle:"About me",map:"Sitemap",
-a1:"My name is Muhammadamin Vohid and I live in Tashkent. I work on backend development.",
-a2:"I wrote V-Port, an open-source downloader that runs without ads, sign-up or a server.",
-a3:"On this site I write about what I build and what I learn.",
+en:{sub:"Backend developer, Tashkent",map:"Sitemap",
 tabs:["About me","Projects","Posts","Contact"],paths:["/me","/projects","/posts","/contact"],keys:["name","role","city","name","code"],role:"backend developer",city:"Tashkent",theme:["Dark mode","Light mode"]}};
 const $=id=>document.getElementById(id);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -83,7 +74,7 @@ function response(){
   const t=T[lang],o=$("out");o.textContent="";
   const row=(key,value)=>o.append("  ",el("span",key,"k"),": ",typeof value==="string"?el("span",value,"s"):value,"\n");
   const block=rows=>{o.append("{\n");rows.forEach(r=>row(r[0],r[1]));o.append("}")};
-  if(tab===0)block([[t.keys[0],"Muhammadamin Vohid"],[t.keys[1],t.role],[t.keys[2],t.city]]);
+  if(tab===0)block([[t.keys[0],"Muhammadamin Muhammadkomilov"],[t.keys[1],t.role],[t.keys[2],t.city]]);
   if(tab===1)block([[t.keys[3],"V-Port"],[t.keys[4],link("github.com/mmVohid/V-Port","https://github.com/mmVohid/V-Port")]]);
   if(tab===2){
     if(!posts){o.textContent="...";return}
