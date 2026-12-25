@@ -28,7 +28,7 @@ names = sorted(
 write("posts/index.json", json.dumps(names, ensure_ascii=False, indent=2) + "\n")
 
 items = ""
-urls = f"  <url><loc>{escape(SITE)}</loc></url>\n  <url><loc>{escape(SITE)}blog.html</loc></url>\n"
+urls = f"  <url><loc>{escape(SITE)}</loc></url>\n  <url><loc>{escape(SITE)}blog.html</loc></url>\n  <url><loc>{escape(SITE)}projects.html</loc></url>\n"
 for name in reversed(names):
     link = f"{SITE}post.html?file={name}"
     date = datetime.strptime(name[:10], "%Y-%m-%d").replace(
