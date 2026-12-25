@@ -1,443 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog — mmVohid</title>
-  <meta name="description" content="mmVohid backend va muhandislik qaydlari" />
-  <link rel="canonical" href="https://mmvohid.github.io/blog.html" />
-  <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
-
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #f7f7f7;
-      --nav-bg: rgba(255, 255, 255, 0.78);
-      --text: #1d1d1f;
-      --secondary: #6e6e73;
-      --hairline: #e3e3e3;
-      --accent: #15803d;
-      --accent-hover: #166534;
-      --badge-bg: rgba(0, 0, 0, 0.05);
-      --focus: rgba(0, 113, 227, 0.35);
-    }
-
-    [data-theme="dark"] {
-      --bg: #000000;
-      --surface: #0c0c0c;
-      --nav-bg: rgba(0, 0, 0, 0.76);
-      --text: #f5f5f7;
-      --secondary: #86868b;
-      --hairline: #242424;
-      --accent: #4ade80;
-      --accent-hover: #86efac;
-      --badge-bg: rgba(255, 255, 255, 0.09);
-      --focus: rgba(41, 151, 255, 0.45);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px var(--focus);
-      border-radius: 8px;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .nav-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 22px;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 13px;
-    }
-
-    .nav-links a {
-      color: var(--secondary);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .theme-toggle {
-      appearance: none;
-      border: 1px solid var(--hairline);
-      background: transparent;
-      color: var(--text);
-      font-size: 12px;
-      padding: 5px 11px;
-      border-radius: 980px;
-      cursor: pointer;
-    }
-
-    .theme-toggle:hover { background: var(--surface); }
-
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
-
-    .head {
-      padding: 56px 0 24px;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--secondary);
-      margin-bottom: 8px;
-    }
-
-    .head h1 {
-      margin: 0;
-      font-size: clamp(32px, 5vw, 44px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      font-weight: 600;
-    }
-
-    .count {
-      font-size: 13px;
-      color: var(--secondary);
-    }
-
-    .post {
-      padding: 28px 0;
-      border-bottom: 1px solid var(--hairline);
-      display: grid;
-      gap: 8px;
-    }
-
-    .post-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--secondary);
-    }
-
-    .lang-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 980px;
-      background: var(--badge-bg);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .post h2 {
-      margin: 0;
-      font-size: 24px;
-      line-height: 1.24;
-      letter-spacing: -0.02em;
-      font-weight: 600;
-    }
-
-    .post h2 a {
-      color: var(--text);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .post h2 a:hover { color: var(--accent); }
-
-    .post-summary {
-      margin: 2px 0 4px;
-      font-size: 16px;
-      line-height: 1.58;
-      color: var(--secondary);
-      max-width: 64ch;
-    }
-
-    .read-link {
-      font-size: 15px;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      width: fit-content;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-
-    .read-link:hover {
-      color: var(--accent-hover);
-      transform: translateX(2px);
-    }
-
-    .skeleton { padding: 28px 0; border-bottom: 1px solid var(--hairline); }
-    .sk-line {
-      height: 14px;
-      border-radius: 8px;
-      background: var(--surface);
-      margin-bottom: 10px;
-      animation: pulse 1.3s ease-in-out infinite;
-    }
-    .sk-title { height: 26px; width: 65%; }
-    .sk-meta { width: 32%; height: 12px; }
-    .sk-text { width: 90%; }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 1; }
-    }
-
-    .state-box {
-      padding: 36px 0;
-      color: var(--secondary);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .retry-btn {
-      appearance: none;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 980px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    footer {
-      padding: 56px 0 64px;
-      font-size: 12px;
-      color: var(--secondary);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    footer a { color: var(--secondary); text-decoration: none; }
-    footer a:hover { color: var(--text); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postlar — Muhammadamin Muhammadkomilov</title>
+<link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://mmvohid.github.io/og-image.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%22610%20610%20715%20710%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%22610%22%20y%3D%22610%22%20width%3D%22715%22%20height%3D%22710%22%20rx%3D%22120%22%20fill%3D%22%23f6f4f4%22/%3E%3Cpath%20fill%3D%22%231f2430%22%20d%3D%22M617%20776H727L905%20966%20727%201156H617L794%20966ZM966%20776H1120Q1155%20780%201155%20815V1120Q1150%201155%201115%201156H857V1097H1097V835H966Z%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23425670%22%20stroke-width%3D%2228%22%3E%3Cpath%20d%3D%22M1005%20665H1225Q1268%20667%201268%20710V790M1225%20822H1155M1225%201110H1155M1268%201150V1222Q1265%201265%201222%201267H1005M1225%20966H1155%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23425670%22%3E%3Crect%20x%3D%22920%22%20y%3D%22620%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%221222%22%20y%3D%22776%22%20width%3D%2292%22%20height%3D%2291%22%20rx%3D%2216%22/%3E%3C/g%3E%3Crect%20fill%3D%22%231f2430%22%20x%3D%221222%22%20y%3D%22921%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3Cg%20fill%3D%22%23304d50%22%3E%3Crect%20x%3D%221222%22%20y%3D%221065%22%20width%3D%2292%22%20height%3D%2291%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%22920%22%20y%3D%221222%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--fg:#1f2430;--sub:#636363;--ln:#e3e3e3;--box:#f7f7f7;--ac:#15803d;--n1:#425670;--n2:#304d50;color-scheme:light}
+[data-theme=dark]{--bg:#000;--fg:#f4f4f4;--sub:#8f8f8f;--ln:#242424;--box:#0b0b0b;--ac:#4ade80;--n1:#7d9bc4;--n2:#5f9a96;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.w{max-width:920px;margin:0 auto;padding:16px 20px 40px}
+.m,#sub,#o,input,.p,small{font-family:ui-monospace,Consolas,monospace}
+header,.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{text-decoration:none;color:var(--ac);font-size:14px}
+button{font:inherit;color:var(--fg);background:transparent;cursor:pointer;border:1px solid var(--ln);border-radius:10px;min-width:44px;min-height:44px}
+a{color:var(--ac);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;padding:48px 0}
+h1{font-size:clamp(28px,8.5vw,44px);line-height:1.05;letter-spacing:-.04em;margin:0 0 10px;overflow-wrap:anywhere}
+#sub{color:var(--sub);font-size:14px;margin:0 0 20px}
+#c button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 12px;border-width:0 0 1px;border-radius:0;text-align:left}
+#c small{color:var(--sub);font-size:12px}
+#c [aria-pressed=true]{background:var(--box);box-shadow:inset 3px 0 var(--ac)}
+.t{background:var(--box);border:1px solid var(--ln);border-radius:16px;display:flex;flex-direction:column;min-width:0}
+.p{display:flex;align-items:center;gap:8px;padding:14px;border-bottom:1px solid var(--ln);font-size:14px}
+.p b{font-weight:400;border:1px solid var(--ln);border-radius:8px;padding:3px 12px}
+.p b.on{border-color:var(--ac);color:var(--ac)}
+.p i{flex:1;border-top:1px dashed var(--ln)}
+#o{flex:1;min-height:190px;padding:14px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:flex;gap:8px;align-items:center;border-top:1px solid var(--ln);padding:0 14px;color:var(--ac)}
+input{flex:1;min-width:0;min-height:48px;background:transparent;border:0;color:var(--fg);font-size:16px}
+footer{border-top:1px solid var(--ln);padding-top:20px;display:flex;justify-content:space-between;color:var(--sub);font-size:14px}
+#pages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#pages a{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--ac);border-radius:10px;text-decoration:none}
+.k{display:block;border:1px solid var(--ln);background:var(--box);border-radius:14px;padding:16px;margin-top:12px;color:var(--fg);text-decoration:none}
+.k small{display:block;color:var(--sub)}
+</style>
 </head>
 <body>
-  <nav class="nav" aria-label="Asosiy navigatsiya">
-    <div class="nav-inner">
-      <a class="brand" href="./">‹ mmVohid</a>
-      <div class="nav-links">
-        <a href="/feed.xml">RSS</a>
-        <a href="/sitemap.xml">Sitemap</a>
-        <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-toggle" id="themeBtn" type="button">Dark</button>
-      </div>
-    </div>
-  </nav>
-
-  <div class="wrap">
-    <header class="head">
-      <div>
-        <div class="eyebrow">Engineering Log</div>
-        <h1>Blog</h1>
-      </div>
-      <span class="count" id="postCount" aria-live="polite"></span>
-    </header>
-
-    <main id="posts" class="posts" aria-live="polite">
-      <div class="skeleton">
-        <div class="sk-line sk-meta"></div>
-        <div class="sk-line sk-title"></div>
-        <div class="sk-line sk-text"></div>
-      </div>
-      <div class="skeleton">
-        <div class="sk-line sk-meta"></div>
-        <div class="sk-line sk-title"></div>
-        <div class="sk-line sk-text"></div>
-      </div>
-    </main>
-
-    <footer>
-      <span>Copyright © 2026 mmVohid</span>
-      <div style="display:flex; gap:18px;">
-        <a href="./">Profile</a>
-        <a href="/feed.xml">RSS</a>
-        <a href="/sitemap.xml">Sitemap</a>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    const root = document.documentElement;
-    const btn = document.getElementById("themeBtn");
-    const initialTheme = localStorage.getItem("theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
-    function applyTheme(theme) {
-      root.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
-      btn.textContent = theme === "dark" ? "Light" : "Dark";
-    }
-    applyTheme(initialTheme);
-    btn.addEventListener("click", () => {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
-
-    function parseFrontmatter(raw) {
-      const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
-      const meta = {};
-      let body = raw;
-      if (match) {
-        body = match[2];
-        match[1].split("\n").forEach(line => {
-          const idx = line.indexOf(":");
-          if (idx > -1) {
-            const k = line.slice(0, idx).trim();
-            const v = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
-            meta[k] = v;
-          }
-        });
-      }
-      return { meta, body };
-    }
-
-    function parseFileMeta(filename) {
-      const m = filename.match(/^(\d{4}-\d{2}-\d{2})-(.+?)(?:\.(en|uz))?\.md$/);
-      const date = m ? m[1] : "";
-      const slug = m ? m[2] : filename.replace(/\.md$/, "");
-      const lang = m && m[3] ? m[3] : "uz";
-      return { date, slug, lang };
-    }
-
-    function extractTitleAndSummary(body, fallbackSlug) {
-      const lines = body.split("\n");
-      let title = fallbackSlug.replace(/-/g, " ");
-      const textLines = [];
-      for (const line of lines) {
-        const h1 = line.match(/^#\s+(.+)/);
-        if (h1 && title === fallbackSlug.replace(/-/g, " ")) {
-          title = h1[1].trim();
-          continue;
-        }
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("```")) continue;
-        textLines.push(trimmed
-          .replace(/^(>|[-*]|\d+\.)\s+/, "")
-          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-          .replace(/[*`]/g, ""));
-        if (textLines.join(" ").length > 170) break;
-      }
-      const summary = textLines.join(" ").slice(0, 180).trim();
-      return { title, summary };
-    }
-
-    function readMinutes(text) {
-      const words = text.replace(/[#*`>-]/g, " ").trim().split(/\s+/).filter(Boolean).length;
-      return Math.max(1, Math.ceil(words / 180));
-    }
-
-    function escapeHtml(s) {
-      return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
-
-    async function load() {
-      const container = document.getElementById("posts");
-      const countEl = document.getElementById("postCount");
-      try {
-        const res = await fetch("./posts/index.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("index fetch failed");
-        const files = await res.json();
-
-        const loaded = await Promise.all(files.map(async (file) => {
-          const mdRes = await fetch(`./posts/${encodeURIComponent(file)}`, { cache: "no-store" });
-          if (!mdRes.ok) return null;
-          const raw = await mdRes.text();
-          const { meta, body } = parseFrontmatter(raw);
-          const fileMeta = parseFileMeta(file);
-          const extracted = extractTitleAndSummary(body, fileMeta.slug);
-          return {
-            file,
-            date: meta.date || fileMeta.date,
-            lang: (meta.lang || fileMeta.lang).toLowerCase(),
-            title: meta.title || extracted.title,
-            summary: meta.description || meta.summary || extracted.summary || "Markdown qayd.",
-            minutes: readMinutes(body)
-          };
-        }));
-
-        const posts = loaded.filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
-        countEl.textContent = posts.length ? `${posts.length} posts` : "";
-
-        if (!posts.length) {
-          container.innerHTML = `<div class="state-box">Hozircha yozuvlar yo‘q.</div>`;
-          return;
-        }
-
-        container.innerHTML = posts.map(p => `
-          <article class="post">
-            <div class="post-meta">
-              <span class="lang-badge">${escapeHtml(p.lang)}</span>
-              <span>${escapeHtml(p.date)}</span>
-              <span>·</span>
-              <span>${p.minutes} min read</span>
-            </div>
-            <h2><a href="./post.html?file=${encodeURIComponent(p.file)}">${escapeHtml(p.title)}</a></h2>
-            <p class="post-summary">${escapeHtml(p.summary)}</p>
-            <a class="read-link" href="./post.html?file=${encodeURIComponent(p.file)}">Read note ›</a>
-          </article>
-        `).join("");
-      } catch {
-        countEl.textContent = "";
-        container.innerHTML = `
-          <div class="state-box">
-            <span>posts/index.json yuklanmadi.</span>
-            <button class="retry-btn" type="button" onclick="load()">Qayta urinish</button>
-          </div>
-        `;
-      }
-    }
-
-    load();
-  </script>
+<div class="w">
+<header><a class="brand m" href="./" aria-label="mmVohid"><svg width="34" height="34" aria-hidden="true" viewBox="610 610 715 710" xmlns="http://www.w3.org/2000/svg"><path fill="var(--fg)" d="M617 776H727L905 966 727 1156H617L794 966ZM966 776H1120Q1155 780 1155 815V1120Q1150 1155 1115 1156H857V1097H1097V835H966Z"/><g fill="none" stroke="var(--n1)" stroke-width="28"><path d="M1005 665H1225Q1268 667 1268 710V790M1225 822H1155M1225 1110H1155M1268 1150V1222Q1265 1265 1222 1267H1005M1225 966H1155"/></g><g fill="var(--n1)"><rect x="920" y="620" width="92" height="90" rx="16"/><rect x="1222" y="776" width="92" height="91" rx="16"/></g><rect fill="var(--fg)" x="1222" y="921" width="92" height="90" rx="16"/><g fill="var(--n2)"><rect x="1222" y="1065" width="92" height="91" rx="16"/><rect x="920" y="1222" width="92" height="90" rx="16"/></g></svg><span>mm@sudo:~/postlar$</span></a><span><button id="lg" type="button">EN</button> <button id="th" type="button"></button></span></header>
+<div style="max-width:640px;padding:32px 0">
+<p><a href="./" id="back"></a></p><h1 id="h"></h1><div id="list"></div>
+</div>
+</div>
+<script>
+const $=x=>document.getElementById(x);
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let lang=store("lang")==="en"?"en":"uz",theme=store("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+function card(href,lines){const a=el("a","","k");a.href=href;a.append(...lines);$("list").append(a)}
+let posts=null,failed=false;
+function render(){
+  if(!posts){$("list").append(el("p",failed?(lang==="uz"?"Postlarni yuklab bo‘lmadi.":"Could not load posts."):"..."));return}
+  posts.forEach(p=>card("./post.html?file="+encodeURIComponent(p.file),[el("small",p.file.slice(0,10)),el("strong",p.title)]));
+}
+fetch("./posts/index.json",{cache:"no-store"}).then(r=>r.json()).then(files=>Promise.all(files.slice().reverse().map(async file=>{
+  const md=await(await fetch("./posts/"+encodeURIComponent(file))).text(),m=md.match(/^#\s+(.+)$/m);
+  return{file,title:m?m[1].trim():file};
+}))).then(list=>{posts=list;draw()}).catch(()=>{failed=true;draw()});
+function draw(){
+  document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;
+  $("lg").textContent=lang==="uz"?"EN":"UZ";$("th").textContent=theme==="dark"?"☀":"☾";$("th").setAttribute("aria-label",lang==="uz"?"Rejimni almashtirish":"Toggle theme");
+  $("back").textContent=lang==="uz"?"← Bosh sahifa":"← Home";$("h").textContent=lang==="uz"?'Postlar':'Posts';
+  $("list").textContent="";render();
+}
+$("lg").onclick=()=>{lang=lang==="uz"?"en":"uz";store("lang",lang);draw()};
+$("th").onclick=()=>{theme=theme==="dark"?"light":"dark";store("theme",theme);draw()};
+draw();
+</script>
 </body>
 </html>
