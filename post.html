@@ -108,7 +108,8 @@
 <body>
   <nav class="nav">
     <div class="nav-inner">
-      <a href="./">‹ Notes</a>
+      <a href="./blog.html" id="back">← Postlar</a>
+      <script>try{if(localStorage.getItem("lang")==="en")document.getElementById("back").textContent="← Posts"}catch(e){}</script>
       <span style="color:var(--secondary); font-size:13px;">mmVohid</span>
     </div>
   </nav>
@@ -178,14 +179,14 @@
       const raw = await res.text();
       const { title, html } = renderMd(raw);
       const finalTitle = title || file;
-      document.title = `${finalTitle} — mmVohid`;
+      document.title = `${finalTitle} — Muhammadamin Muhammadkomilov`;
 
       const words = raw.trim().split(/\s+/).filter(Boolean).length;
       const mins = Math.max(1, Math.ceil(words / 180));
       const dateMatch = file.match(/^(\d{4}-\d{2}-\d{2})-/);
 
       document.getElementById("content").innerHTML = `
-        <div class="meta">${dateMatch ? dateMatch[1] : ""} · ${mins} min read · ${esc(file)}</div>
+        <div class="meta">${dateMatch ? dateMatch[1] : ""} · ${mins} daqiqa · ${esc(file)}</div>
         <h1>${esc(finalTitle)}</h1>
         <div class="body">${html}</div>
       `;
