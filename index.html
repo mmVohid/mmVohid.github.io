@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>mmVohid</title>
+  <title>Muhammadamin Vohid — backend dasturchi</title>
   <meta name="description" content="Backend dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
   <link rel="canonical" href="https://mmvohid.github.io/" />
   <link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
@@ -15,476 +15,104 @@
   <meta property="og:url" content="https://mmvohid.github.io/" />
   <meta property="og:image" content="https://mmvohid.github.io/og-image.png" />
 
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #f5f5f7;
-      --card: rgba(245, 245, 247, 0.9);
-      --nav-bg: rgba(255, 255, 255, 0.78);
-      --text: #1d1d1f;
-      --secondary: #6e6e73;
-      --hairline: rgba(0, 0, 0, 0.09);
-      --hairline-strong: rgba(0, 0, 0, 0.25);
-      --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --focus: rgba(0, 113, 227, 0.35);
-      --dot: rgba(0, 0, 0, 0.055);
-      --glow-1: rgba(0, 113, 227, 0.085);
-      --glow-2: rgba(110, 86, 207, 0.065);
-      --pill-bg: rgba(255, 255, 255, 0.76);
-      --pill-hover-bg: rgba(0, 0, 0, 0.04);
-      --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    [data-theme="dark"] {
-      --bg: #000000;
-      --surface: #1c1c1f;
-      --card: rgba(22, 22, 26, 0.92);
-      --nav-bg: rgba(0, 0, 0, 0.76);
-      --text: #f5f5f7;
-      --secondary: #98989f;
-      --hairline: rgba(255, 255, 255, 0.18);
-      --hairline-strong: rgba(255, 255, 255, 0.38);
-      --accent: #2997ff;
-      --accent-hover: #409cff;
-      --focus: rgba(41, 151, 255, 0.45);
-      --dot: rgba(255, 255, 255, 0.06);
-      --glow-1: rgba(41, 151, 255, 0.12);
-      --glow-2: rgba(139, 92, 246, 0.1);
-      --pill-bg: rgba(255, 255, 255, 0.04);
-      --pill-hover-bg: rgba(255, 255, 255, 0.09);
-      --card-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      position: relative;
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
-      overflow-x: clip;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(680px 420px at 16% 12%, var(--glow-1), transparent 70%),
-        radial-gradient(620px 440px at 88% 78%, var(--glow-2), transparent 72%),
-        radial-gradient(var(--dot) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.35) 75%, transparent);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.35) 75%, transparent);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px var(--focus);
-      border-radius: 8px;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--hairline);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-    }
-
-    .nav-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 0 clamp(14px, 3vw, 22px);
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(10px, 2.2vw, 18px);
-      font-size: 13px;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-links::-webkit-scrollbar { display: none; }
-
-    .nav-links a {
-      color: var(--secondary);
-      text-decoration: none;
-      white-space: nowrap;
-      padding: 6px 2px;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] { color: var(--text); }
-
-    .nav-links a[aria-current="page"] { font-weight: 500; }
-
-    .theme-toggle {
-      appearance: none;
-      border: 1px solid var(--hairline);
-      background: var(--pill-bg);
-      color: var(--text);
-      font-size: 12px;
-      padding: 6px 12px;
-      min-height: 34px;
-      border-radius: 980px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .theme-toggle:hover {
-      background: var(--pill-hover-bg);
-      border-color: var(--hairline-strong);
-    }
-
-    .wrap {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 0 clamp(14px, 3vw, 22px) env(safe-area-inset-bottom);
-      min-height: calc(100dvh - 52px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .profile {
-      margin: clamp(32px, 8vh, 72px) 0 24px;
-      padding: clamp(22px, 4vw, 36px);
-      border-radius: clamp(20px, 3vw, 24px);
-      background: var(--card);
-      backdrop-filter: saturate(160%) blur(18px);
-      -webkit-backdrop-filter: saturate(160%) blur(18px);
-      border: 1px solid var(--hairline);
-      display: grid;
-      gap: clamp(16px, 2.6vw, 22px);
-      box-shadow: var(--card-shadow);
-    }
-
-    .profile-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--secondary);
-      margin-bottom: 6px;
-    }
-
-    .profile h1 {
-      margin: 0;
-      font-size: clamp(28px, 4.8vw, 44px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-sub {
-      margin: 6px 0 0;
-      font-size: clamp(14.5px, 2vw, 16px);
-      color: var(--secondary);
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 980px;
-      border: 1px solid var(--hairline);
-      background: var(--pill-bg);
-      color: var(--secondary);
-      font-size: 12px;
-      font-weight: 500;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #30d158;
-    }
-
-    .profile-bio {
-      margin: 0;
-      max-width: 62ch;
-      font-size: clamp(15px, 2vw, 16px);
-      line-height: 1.65;
-      letter-spacing: -0.005em;
-      color: var(--text);
-    }
-
-    .profile-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-top: 18px;
-      border-top: 1px solid var(--hairline);
-      font-size: 14px;
-      color: var(--secondary);
-    }
-
-    .handle-group {
-      display: flex;
-      align-items: center;
-      gap: 8px 10px;
-      flex-wrap: wrap;
-    }
-
-    .handle { font-weight: 600; color: var(--text); }
-
-    .copy-btn {
-      appearance: none;
-      border: 1px solid var(--hairline);
-      background: var(--pill-bg);
-      color: var(--secondary);
-      font-size: 11.5px;
-      padding: 3px 9px;
-      border-radius: 980px;
-      cursor: pointer;
-      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .copy-btn:hover {
-      color: var(--text);
-      background: var(--pill-hover-bg);
-      border-color: var(--hairline-strong);
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill,
-    .readblog-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      border-radius: 980px;
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-
-    .pill {
-      padding: 8px 14px;
-      font-size: 13px;
-      background: var(--pill-bg);
-      border: 1px solid var(--hairline);
-      color: var(--text);
-    }
-
-    .pill:hover {
-      background: var(--pill-hover-bg);
-      border-color: var(--hairline-strong);
-      transform: translateY(-1px);
-    }
-
-    .readblog-link {
-      padding: 9px 18px;
-      font-size: 13.5px;
-      background: #0071e3;
-      border: 1px solid #0071e3;
-      color: #ffffff;
-    }
-
-    .readblog-link:hover {
-      background: #0068d1;
-      border-color: #0068d1;
-      transform: translateY(-1px);
-    }
-
-    footer {
-      padding: 24px 0 40px;
-      font-size: 12px;
-      color: var(--secondary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 16px;
-    }
-
-    footer a { color: var(--secondary); text-decoration: none; }
-    footer a:hover { color: var(--text); }
-
-    @media (max-width: 600px) {
-      .nav-links .nav-extra { display: none; }
-
-      .profile-top {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        gap: 12px;
-      }
-
-      .profile-meta {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .pills { width: 100%; }
-      .readblog-link { flex: 1 1 100%; }
-      .pill { flex: 1 1 calc(50% - 4px); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .nav-links a,
-      .theme-toggle,
-      .copy-btn,
-      .pill,
-      .readblog-link {
-        transition: none;
-      }
-      .pill:hover,
-      .readblog-link:hover {
-        transform: none;
-      }
-    }
-  </style>
+<style>
+:root{--bg:#fff;--fg:#111;--sub:#636363;--ln:#e3e3e3;--box:#f7f7f7;--ac:#15803d;--st:#92400e;color-scheme:light}
+[data-theme=dark]{--bg:#000;--fg:#f4f4f4;--sub:#8f8f8f;--ln:#242424;--box:#0c0c0c;--ac:#4ade80;--st:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.w{max-width:920px;margin:0 auto;padding:0 20px env(safe-area-inset-bottom)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:var(--fg);background:transparent;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:14px 0;border-bottom:1px solid var(--ln)}
+nav{display:flex;gap:8px;align-items:center}
+nav a,nav button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;text-decoration:none;font-size:14px}
+nav button{border:1px solid var(--ln);border-radius:10px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;padding:56px 0}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:0 0 12px}
+.sub{color:var(--sub);margin:0 0 24px}
+#tabs button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:0 14px;border:0;border-bottom:1px solid var(--ln);text-align:left}
+#tabs small,.req{font:12px ui-monospace,Consolas,monospace}
+#tabs small{color:var(--sub)}
+#tabs [aria-pressed=true]{background:var(--box);box-shadow:inset 3px 0 var(--ac)}
+.win{background:var(--box);border:1px solid var(--ln);border-radius:16px;min-width:0}
+.req{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.req b{color:var(--ac);font-weight:600}
+pre{margin:0;padding:16px;font:13px/1.9 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k{color:var(--sub)}.s{color:var(--st)}
+#about{border-top:1px solid var(--ln);padding:48px 0}
+h2{font-size:26px;letter-spacing:-.02em;margin:0 0 16px}
+#about p{max-width:62ch;margin:0 0 14px}
+footer{border-top:1px solid var(--ln);padding:24px 0 40px;color:var(--sub);font-size:14px}
+</style>
 </head>
 <body>
-  <nav class="nav" aria-label="Asosiy navigatsiya">
-    <div class="nav-inner">
-      <a class="brand" href="./" aria-current="page">mmVohid</a>
-      <div class="nav-links">
-        <a href="./blog.html">Blog</a>
-        <a class="nav-extra" href="/feed.xml">RSS</a>
-        <a class="nav-extra" href="/sitemap.xml">Sayt xaritasi</a>
-        <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-toggle" id="themeBtn" type="button" aria-label="Mavzuni almashtirish">
-          <span id="themeIcon" aria-hidden="true">☾</span>
-          <span id="themeLabel">Tungi</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <div class="wrap">
-    <section class="profile" aria-label="Profil">
-      <div class="profile-top">
-        <div>
-          <div class="eyebrow">Shaxsiy muhandislik kundaligi</div>
-          <h1>Muhammadamin Vohid</h1>
-          <p class="profile-sub">Backend dasturchi</p>
-        </div>
-        <span class="status-chip" title="Joylashuv">
-          <span class="status-dot" aria-hidden="true"></span>
-          Toshkent · Qaydlar
-        </span>
-      </div>
-
-      <p class="profile-bio">
-        Xizmatlar arxitekturasi, ma’lumotlar bazalari, API ishonchliligi va kundalik muhandislik tajribalaridan qisqa, amaliy qaydlar.
-      </p>
-
-      <div class="profile-meta">
-        <div class="handle-group">
-          <span class="handle">@mmVohid</span>
-          <button class="copy-btn" id="copyHandleBtn" type="button">Nusxalash</button>
-          <span>·</span>
-          <span>Markdown qaydlar</span>
-        </div>
-        <div class="pills">
-          <a class="readblog-link" href="./blog.html">Blogni o‘qish ›</a>
-          <a class="pill" href="https://t.me/mmVohid" target="_blank" rel="noopener">Telegram ↗</a>
-          <a class="pill" href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2026 mmVohid</span>
-      <div style="display:flex; gap:18px;">
-        <a href="/feed.xml">RSS</a>
-        <a href="/sitemap.xml">Sayt xaritasi</a>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    const root = document.documentElement;
-    const btn = document.getElementById("themeBtn");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeLabel = document.getElementById("themeLabel");
-    const initialTheme = localStorage.getItem("theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
-    function applyTheme(theme) {
-      root.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
-      const isDark = theme === "dark";
-      themeIcon.textContent = isDark ? "☀" : "☾";
-      themeLabel.textContent = isDark ? "Kunduzgi" : "Tungi";
-    }
-    applyTheme(initialTheme);
-    btn.addEventListener("click", () => {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
-
-    const copyBtn = document.getElementById("copyHandleBtn");
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("@mmVohid");
-        copyBtn.textContent = "Nusxalandi";
-        setTimeout(() => { copyBtn.textContent = "Nusxalash"; }, 1600);
-      } catch {
-        copyBtn.textContent = "Xato";
-        setTimeout(() => { copyBtn.textContent = "Nusxalash"; }, 1600);
-      }
-    });
-  </script>
+<div class="w">
+<header>
+  <a href="./" style="font-weight:600;text-decoration:none">mmVohid</a>
+  <nav><a href="#about" data-t="aboutNav"></a><a href="./blog.html">Blog</a><button id="lang" type="button"></button><button id="theme" type="button"></button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div><h1>Muhammadamin<br>Vohid</h1><p class="sub" data-t="sub"></p><div id="tabs"></div></div>
+    <div class="win"><div class="req"><span><b>GET</b> <span id="path"></span></span><b>200 OK</b></div><pre id="out" aria-live="polite"></pre></div>
+  </section>
+  <section id="about"><h2 data-t="aboutTitle"></h2><p data-t="a1"></p><p data-t="a2"></p><p data-t="a3"></p></section>
+</main>
+<footer><span>© 2026 mmVohid</span><span><a href="/feed.xml">RSS</a> &nbsp; <a href="/sitemap.xml" data-t="map"></a></span></footer>
+</div>
+<script>
+const T={
+uz:{sub:"Backend dasturchi, Toshkent",aboutNav:"Haqimda",aboutTitle:"Men haqimda",map:"Sayt xaritasi",
+a1:"Ismim Muhammadamin Vohid, Toshkentda yashayman. Backend dasturlash bilan shug‘ullanaman.",
+a2:"V-Port nomli ochiq kodli yuklagich yozganman: u reklamasiz, ro‘yxatdan o‘tishsiz va serversiz ishlaydi.",
+a3:"Bu saytda qilgan ishlarim va o‘rganganlarim haqida yozib boraman.",
+tabs:["Men haqimda","Loyihalar","Postlar","Aloqa"],paths:["/men","/loyihalar","/postlar","/aloqa"],keys:["ism","rol","shahar","nomi","kod"],role:"backend dasturchi",city:"Toshkent",theme:["Tungi rejim","Kunduzgi rejim"]},
+en:{sub:"Backend developer, Tashkent",aboutNav:"About",aboutTitle:"About me",map:"Sitemap",
+a1:"My name is Muhammadamin Vohid and I live in Tashkent. I work on backend development.",
+a2:"I wrote V-Port, an open-source downloader that runs without ads, sign-up or a server.",
+a3:"On this site I write about what I build and what I learn.",
+tabs:["About me","Projects","Posts","Contact"],paths:["/me","/projects","/posts","/contact"],keys:["name","role","city","name","code"],role:"backend developer",city:"Tashkent",theme:["Dark mode","Light mode"]}};
+const $=id=>document.getElementById(id);
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let lang=store("lang")==="en"?"en":"uz",tab=0,posts=null;
+let theme=store("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const link=(text,href)=>{const a=el("a",text,"s");a.href=href;return a};
+function response(){
+  const t=T[lang],o=$("out");o.textContent="";
+  const row=(key,value)=>o.append("  ",el("span",key,"k"),": ",typeof value==="string"?el("span",value,"s"):value,"\n");
+  const block=rows=>{o.append("{\n");rows.forEach(r=>row(r[0],r[1]));o.append("}")};
+  if(tab===0)block([[t.keys[0],"Muhammadamin Vohid"],[t.keys[1],t.role],[t.keys[2],t.city]]);
+  if(tab===1)block([[t.keys[3],"V-Port"],[t.keys[4],link("github.com/mmVohid/V-Port","https://github.com/mmVohid/V-Port")]]);
+  if(tab===2){
+    if(!posts){o.textContent="...";return}
+    o.append("[\n");posts.forEach(p=>o.append("  ",link(p.title,"./post.html?file="+encodeURIComponent(p.file)),"\n"));o.append("]");
+  }
+  if(tab===3)block([["telegram",link("@mmVohid","https://t.me/mmVohid")],["github",link("mmVohid","https://github.com/mmVohid")]]);
+}
+function draw(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dataset.theme=theme;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("lang").textContent=lang==="uz"?"EN":"UZ";
+  $("lang").setAttribute("aria-label",lang==="uz"?"Switch to English":"O‘zbekchaga o‘tish");
+  $("theme").textContent=theme==="dark"?"☀":"☾";
+  $("theme").setAttribute("aria-label",t.theme[theme==="dark"?1:0]);
+  [...$("tabs").children].forEach((b,i)=>{b.setAttribute("aria-pressed",i===tab);b.firstChild.textContent=t.tabs[i];b.lastChild.textContent=t.paths[i]});
+  $("path").textContent=t.paths[tab];
+  response();
+}
+for(let i=0;i<4;i++){const b=document.createElement("button");b.type="button";b.append(el("span",""),el("small",""));b.onclick=()=>{tab=i;draw()};$("tabs").append(b)}
+$("lang").onclick=()=>{lang=lang==="uz"?"en":"uz";store("lang",lang);draw()};
+$("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";store("theme",theme);draw()};
+draw();
+fetch("./posts/index.json",{cache:"no-store"}).then(r=>r.json()).then(files=>Promise.all(files.slice().reverse().map(async file=>{
+  const md=await (await fetch("./posts/"+encodeURIComponent(file))).text();
+  const m=md.match(/^#\s+(.+)$/m);return{file,title:m?m[1].trim():file};
+}))).then(list=>{posts=list;draw()}).catch(()=>{$("out").textContent="Blog: ./blog.html"});
+</script>
 </body>
 </html>
