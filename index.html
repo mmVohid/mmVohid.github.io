@@ -1,5 +1,18 @@
 <!doctype html>
-<html data-saved="" lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link id="icon-font" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link id="icon-font" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css"></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%22610%20610%20715%20710%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%22610%22%20y%3D%22610%22%20width%3D%22715%22%20height%3D%22710%22%20rx%3D%22120%22%20fill%3D%22%23f6f4f4%22/%3E%3Cpath%20fill%3D%22%231f2430%22%20d%3D%22M617%20776H727L905%20966%20727%201156H617L794%20966ZM966%20776H1120Q1155%20780%201155%20815V1120Q1150%201155%201115%201156H857V1097H1097V835H966Z%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23425670%22%20stroke-width%3D%2228%22%3E%3Cpath%20d%3D%22M1005%20665H1225Q1268%20667%201268%20710V790M1225%20822H1155M1225%201110H1155M1268%201150V1222Q1265%201265%201222%201267H1005M1225%20966H1155%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23425670%22%3E%3Crect%20x%3D%22920%22%20y%3D%22620%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%221222%22%20y%3D%22776%22%20width%3D%2292%22%20height%3D%2291%22%20rx%3D%2216%22/%3E%3C/g%3E%3Crect%20fill%3D%22%231f2430%22%20x%3D%221222%22%20y%3D%22921%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3Cg%20fill%3D%22%23304d50%22%3E%3Crect%20x%3D%221222%22%20y%3D%221065%22%20width%3D%2292%22%20height%3D%2291%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%22920%22%20y%3D%221222%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3C/g%3E%3C/svg%3E">
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammadamin Muhammadkomilov — backend dasturchi</title>
+<meta name="description" content="Backend dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
+<link rel="canonical" href="https://mmvohid.github.io/" />
+<link rel="alternate" type="application/rss+xml" title="mmVohid Backend RSS" href="/feed.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="mmVohid — Backend qaydlar" />
+<meta property="og:description" content="Backend dasturchi — arxitektura, bazalar va API ishonchliligi bo‘yicha qaydlar." />
+<meta property="og:url" content="https://mmvohid.github.io/" />
+<meta property="og:image" content="https://mmvohid.github.io/og-image.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%22610%20610%20715%20710%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%22610%22%20y%3D%22610%22%20width%3D%22715%22%20height%3D%22710%22%20rx%3D%22120%22%20fill%3D%22%23f6f4f4%22/%3E%3Cpath%20fill%3D%22%231f2430%22%20d%3D%22M617%20776H727L905%20966%20727%201156H617L794%20966ZM966%20776H1120Q1155%20780%201155%20815V1120Q1150%201155%201115%201156H857V1097H1097V835H966Z%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23425670%22%20stroke-width%3D%2228%22%3E%3Cpath%20d%3D%22M1005%20665H1225Q1268%20667%201268%20710V790M1225%20822H1155M1225%201110H1155M1268%201150V1222Q1265%201265%201222%201267H1005M1225%20966H1155%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23425670%22%3E%3Crect%20x%3D%22920%22%20y%3D%22620%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%221222%22%20y%3D%22776%22%20width%3D%2292%22%20height%3D%2291%22%20rx%3D%2216%22/%3E%3C/g%3E%3Crect%20fill%3D%22%231f2430%22%20x%3D%221222%22%20y%3D%22921%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3Cg%20fill%3D%22%23304d50%22%3E%3Crect%20x%3D%221222%22%20y%3D%221065%22%20width%3D%2292%22%20height%3D%2291%22%20rx%3D%2216%22/%3E%3Crect%20x%3D%22920%22%20y%3D%221222%22%20width%3D%2292%22%20height%3D%2290%22%20rx%3D%2216%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#fff;--fg:#1f2430;--sub:#636363;--ln:#e3e3e3;--box:#f7f7f7;--ac:#15803d;--n1:#425670;--n2:#304d50;color-scheme:light}
 [data-theme=dark]{--bg:#000;--fg:#f4f4f4;--sub:#8f8f8f;--ln:#242424;--box:#0b0b0b;--ac:#4ade80;--n1:#7d9bc4;--n2:#5f9a96;color-scheme:dark}
@@ -27,21 +40,25 @@ h1{font-size:clamp(28px,8.5vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 label{display:flex;gap:8px;align-items:center;border-top:1px solid var(--ln);padding:0 14px;color:var(--ac)}
 input{flex:1;min-width:0;min-height:48px;background:transparent;border:0;color:var(--fg);font-size:16px}
 footer{border-top:1px solid var(--ln);padding-top:20px;display:flex;justify-content:space-between;color:var(--sub);font-size:14px}
+#pages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#pages a{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--ac);border-radius:10px;text-decoration:none}
+.k{display:block;border:1px solid var(--ln);background:var(--box);border-radius:14px;padding:16px;margin-top:12px;color:var(--fg);text-decoration:none}
+.k small{display:block;color:var(--sub)}
 </style>
 </head>
 <body>
 <div class="w">
 <header><a class="brand m" href="./" aria-label="mmVohid"><svg width="34" height="34" aria-hidden="true" viewBox="610 610 715 710" xmlns="http://www.w3.org/2000/svg"><path fill="var(--fg)" d="M617 776H727L905 966 727 1156H617L794 966ZM966 776H1120Q1155 780 1155 815V1120Q1150 1155 1115 1156H857V1097H1097V835H966Z"/><g fill="none" stroke="var(--n1)" stroke-width="28"><path d="M1005 665H1225Q1268 667 1268 710V790M1225 822H1155M1225 1110H1155M1268 1150V1222Q1265 1265 1222 1267H1005M1225 966H1155"/></g><g fill="var(--n1)"><rect x="920" y="620" width="92" height="90" rx="16"/><rect x="1222" y="776" width="92" height="91" rx="16"/></g><rect fill="var(--fg)" x="1222" y="921" width="92" height="90" rx="16"/><g fill="var(--n2)"><rect x="1222" y="1065" width="92" height="91" rx="16"/><rect x="920" y="1222" width="92" height="90" rx="16"/></g></svg><span>mm@sudo:~$</span></a><span><button id="lg" type="button">EN</button> <button id="th" type="button"></button></span></header>
 <main>
-<div><h1>Muhammadamin<br>Muhammadkomilov</h1><p id="sub"></p><div id="c"></div></div>
+<div><h1>Muhammadamin<br>Muhammadkomilov</h1><p id="sub"></p><div id="c"></div><nav id="pages"><a href="./projects.html"></a><a href="./blog.html"></a></nav></div>
 <div class="t"><div class="p" aria-hidden="true"><b></b><i></i><b>API</b><i></i><b></b></div><div id="o" aria-live="polite"></div><label>$<input id="in" autocomplete="off" autocapitalize="off"></label></div>
 </main>
-<footer><span>© 2026 mmVohid</span><span><a href="./blog.html">Blog</a> &nbsp; <a href="/feed.xml">RSS</a></span></footer>
+<footer><span>© 2026 mmVohid</span><span><a href="/feed.xml">RSS</a></span></footer>
 </div>
 <script>
-const $=x=>document.getElementById(x),N=[...document.querySelectorAll(".p b")],K=["about","projects","posts","contact"];
-const L={uz:{sub:"backend dasturchi, Toshkent",me:"siz",db:"baza",h:"buyruq yozing yoki help",un:"bunday buyruq yo‘q. help deb yozing.",n:["Men haqimda","Loyihalar","Postlar","Aloqa"],role:"backend dasturchi",pr:"ochiq kodli, serversiz yuklagich",th:"Rejimni almashtirish"},
-en:{sub:"backend developer, Tashkent",me:"you",db:"db",h:"type a command or help",un:"unknown command. type help.",n:["About me","Projects","Posts","Contact"],role:"backend developer",pr:"open-source, serverless downloader",th:"Toggle theme"}};
+const $=x=>document.getElementById(x),N=[...document.querySelectorAll(".p b")],K=["about","contact"],PAGES={projects:"./projects.html",posts:"./blog.html"};
+const L={uz:{sub:"backend dasturchi, Toshkent",me:"siz",db:"baza",h:"buyruq yozing yoki help",un:"bunday buyruq yo‘q. help deb yozing.",n:["Men haqimda","Aloqa"],pg:["Loyihalar","Postlar"],role:"backend dasturchi",pr:"ochiq kodli, serversiz yuklagich",th:"Rejimni almashtirish"},
+en:{sub:"backend developer, Tashkent",me:"you",db:"db",h:"type a command or help",un:"unknown command. type help.",n:["About me","Contact"],pg:["Projects","Posts"],role:"backend developer",pr:"open-source, serverless downloader",th:"Toggle theme"}};
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let lang=store("lang")==="en"?"en":"uz",theme=store("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tab=0,posts=[],timers=[];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,8 +66,6 @@ const link=(text,href)=>{const a=document.createElement("a");a.textContent=text;
 function answer(i){
   const t=L[lang];
   if(i===0)return["Muhammadamin Muhammadkomilov\n"+t.role+" · Python"];
-  if(i===1)return[link("V-Port","https://github.com/mmVohid/V-Port"),": "+t.pr];
-  if(i===2)return posts.length?posts.flatMap(p=>[link(p.title,"./post.html?file="+encodeURIComponent(p.file)),"\n"]):[link("Blog","./blog.html")];
   return["telegram  ",link("@mmVohid","https://t.me/mmVohid"),"\ngithub    ",link("mmVohid","https://github.com/mmVohid")];
 }
 function show(cmd,parts){
@@ -68,6 +83,7 @@ function draw(){
   $("in").placeholder=t.h;$("in").setAttribute("aria-label",t.h);
   $("lg").textContent=lang==="uz"?"EN":"UZ";$("th").textContent=theme==="dark"?"☀":"☾";$("th").setAttribute("aria-label",t.th);
   [...$("c").children].forEach((b,i)=>{b.setAttribute("aria-pressed",i===tab);b.firstChild.textContent=t.n[i]});
+  [...$("pages").children].forEach((a,i)=>a.textContent=t.pg[i]+" →");
   show(K[tab],answer(tab));
 }
 K.forEach((k,i)=>{const b=document.createElement("button"),s=document.createElement("small");b.type="button";s.textContent="$ "+k;b.append(document.createElement("span"),s);b.onclick=()=>{tab=i;draw()};$("c").append(b)});
@@ -76,15 +92,12 @@ $("in").onkeydown=e=>{
   const x=e.target.value.trim().toLowerCase(),i=K.indexOf(x);e.target.value="";
   if(!x)return;
   if(i>-1){tab=i;draw()}
-  else show(x,x==="help"?[K.join(", ")]:x==="sudo hire me"?["[sudo] OK → ",link("Telegram","https://t.me/mmVohid")]:[L[lang].un]);
+  else if(Object.hasOwn(PAGES,x))location.href=PAGES[x];
+  else show(x,x==="help"?[[...K,...Object.keys(PAGES)].join(", ")]:x==="sudo hire me"?["[sudo] OK → ",link("Telegram","https://t.me/mmVohid")]:[L[lang].un]);
 };
 $("lg").onclick=()=>{lang=lang==="uz"?"en":"uz";store("lang",lang);draw()};
 $("th").onclick=()=>{theme=theme==="dark"?"light":"dark";store("theme",theme);draw()};
 draw();
-fetch("./posts/index.json",{cache:"no-store"}).then(r=>r.json()).then(files=>Promise.all(files.slice().reverse().map(async file=>{
-  const md=await(await fetch("./posts/"+encodeURIComponent(file))).text(),m=md.match(/^#\s+(.+)$/m);
-  return{file,title:m?m[1].trim():file};
-}))).then(list=>{posts=list;if(tab===2)draw()}).catch(()=>{});
 </script>
 </body>
 </html>
