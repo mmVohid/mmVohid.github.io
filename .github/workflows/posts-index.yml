@@ -1,11 +1,11 @@
-# posts/ papkasi o'zgarganda post ro'yxatini (posts/index.json) avtomatik yangilaydi.
+# posts/ papkasi o'zgarganda post ro'yxatini, RSS va sitemapni avtomatik yangilaydi.
 # Sayt shu fayldan o'qiydi, shuning uchun GitHub API limitiga bog'liq emas.
 name: Posts index
 
 on:
   push:
     branches: [main]
-    paths: ["posts/**"]
+    paths: ["posts/**", ".github/scripts/**"]
   workflow_dispatch:
 
 permissions:
@@ -20,25 +20,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build posts/index.json
-        run: |
-          python3 - <<'PY'
-          import json, os, re
-          os.makedirs("posts", exist_ok=True)
-          names = sorted(n for n in os.listdir("posts") if re.match(r"^\d{4}-\d{2}-\d{2}-.+\.md$", n))
-          with open("posts/index.json", "w", encoding="utf-8") as f:
-              json.dump(names, f, ensure_ascii=False, indent=2)
-              f.write("\n")
-          PY
+      - name: Build posts index, RSS and sitemap
+        run: python3 .github/scripts/build.py
       - name: Commit if changed
         run: |
-          git add -N posts/index.json
-          if git diff --quiet -- posts/index.json; then
-            echo "Index o'zgarmadi"
+          git add posts/index.json feed.xml sitemap.xml
+          if git diff --cached --quiet; then
+            echo "O'zgarish yo'q"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add posts/index.json
-            git commit -m "Update posts index"
+            git commit -m "Update posts index, feed and sitemap"
             git push
           fi

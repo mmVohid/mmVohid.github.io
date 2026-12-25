@@ -335,14 +335,14 @@
     .readblog-link {
       padding: 9px 18px;
       font-size: 13.5px;
-      background: var(--accent);
-      border: 1px solid var(--accent);
+      background: #0071e3;
+      border: 1px solid #0071e3;
       color: #ffffff;
     }
 
     .readblog-link:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background: #0068d1;
+      border-color: #0068d1;
       transform: translateY(-1px);
     }
 
@@ -361,6 +361,8 @@
     footer a:hover { color: var(--text); }
 
     @media (max-width: 600px) {
+      .nav-links .nav-extra { display: none; }
+
       .profile-top {
         flex-direction: column-reverse;
         align-items: flex-start;
@@ -399,8 +401,8 @@
       <a class="brand" href="./" aria-current="page">mmVohid</a>
       <div class="nav-links">
         <a href="./blog.html">Blog</a>
-        <a href="/feed.xml">RSS</a>
-        <a href="/sitemap.xml">Sayt xaritasi</a>
+        <a class="nav-extra" href="/feed.xml">RSS</a>
+        <a class="nav-extra" href="/sitemap.xml">Sayt xaritasi</a>
         <a href="https://github.com/mmVohid" target="_blank" rel="noopener">GitHub</a>
         <button class="theme-toggle" id="themeBtn" type="button" aria-label="Mavzuni almashtirish">
           <span id="themeIcon" aria-hidden="true">☾</span>

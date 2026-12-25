@@ -65,6 +65,9 @@
     .body p { font-size: 17px; margin: 0 0 18px; }
     .body h2 { font-size: 25px; letter-spacing: -0.02em; margin: 38px 0 12px; font-weight: 600; }
     .body h3 { font-size: 20px; margin: 28px 0 10px; font-weight: 600; }
+    .body ul, .body ol { font-size: 17px; margin: 0 0 18px; padding-left: 24px; }
+    .body li { margin-bottom: 6px; }
+    .body a { color: var(--accent); overflow-wrap: anywhere; }
     blockquote {
       margin: 28px 0;
       padding: 4px 0 4px 18px;
@@ -123,6 +126,7 @@
 
     function inlineMd(s) {
       return esc(s)
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gi, '<a href="$2" target="_blank" rel="noopener">$1</a>')
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -131,9 +135,13 @@
     function renderMd(md) {
       const clean = md.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "");
       const lines = clean.split("\n");
-      let html = "", inCode = false, codeBuf = [], inList = false, title = "";
+      let html = "", inCode = false, codeBuf = [], inList = "", title = "";
 
-      const flushList = () => { if (inList) { html += "</ul>"; inList = false; } };
+      const flushList = () => { if (inList) { html += `</${inList}>`; inList = ""; } };
+      const addItem = (tag, text) => {
+        if (inList !== tag) { flushList(); html += `<${tag}>`; inList = tag; }
+        html += `<li>${inlineMd(text)}</li>`;
+      };
 
       for (const line of lines) {
         if (line.startsWith("```")) {
@@ -151,11 +159,8 @@
         if (/^###\s+/.test(line)) { flushList(); html += `<h3>${inlineMd(line.replace(/^###\s+/, ""))}</h3>`; continue; }
         if (/^##\s+/.test(line)) { flushList(); html += `<h2>${inlineMd(line.replace(/^##\s+/, ""))}</h2>`; continue; }
         if (/^>\s?/.test(line)) { flushList(); html += `<blockquote>${inlineMd(line.replace(/^>\s?/, ""))}</blockquote>`; continue; }
-        if (/^[-*]\s+/.test(line)) {
-          if (!inList) { html += "<ul>"; inList = true; }
-          html += `<li>${inlineMd(line.replace(/^[-*]\s+/, ""))}</li>`;
-          continue;
-        }
+        if (/^[-*]\s+/.test(line)) { addItem("ul", line.replace(/^[-*]\s+/, "")); continue; }
+        if (/^\d+\.\s+/.test(line)) { addItem("ol", line.replace(/^\d+\.\s+/, "")); continue; }
         flushList();
         if (line.trim()) html += `<p>${inlineMd(line.trim())}</p>`;
       }
