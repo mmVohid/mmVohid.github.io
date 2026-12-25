@@ -44,6 +44,8 @@ footer{border-top:1px solid var(--ln);padding-top:20px;display:flex;justify-cont
 #pages a{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--ac);border-radius:10px;text-decoration:none}
 .k{display:block;border:1px solid var(--ln);background:var(--box);border-radius:14px;padding:16px;margin-top:12px;color:var(--fg);text-decoration:none}
 .k small{display:block;color:var(--sub)}
+input:focus-visible{outline:0}
+label:focus-within{box-shadow:inset 0 -2px var(--ac)}
 </style>
 </head>
 <body>
@@ -61,6 +63,17 @@ const L={uz:{sub:"backend dasturchi, Toshkent",me:"siz",db:"baza",h:"buyruq yozi
 en:{sub:"backend developer, Tashkent",me:"you",db:"db",h:"type a command or help",un:"unknown command. type help.",n:["About me","Contact"],pg:["Projects","Posts"],role:"backend developer",pr:"open-source, serverless downloader",th:"Toggle theme"}};
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let lang=store("lang")==="en"?"en":"uz",theme=store("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tab=0,posts=[],timers=[];
+const FUN={
+uz:{help:"about       men haqimda\ncontact     aloqa\nprojects    loyihalar sahifasi\nposts       postlar sahifasi\njoke        dasturchi hazili\ncoffee      qahva\nping        server tirikmi\ndate        bugungi sana\nsudo        ruxsat so‘rash\nrm -rf /    sinab ko‘ring\nclear       tozalash",
+joke:"6 daqiqalik ishni qo‘lda qilmang.\n5 soat sarflab avtomatlashtiring.",coffee:"418: men choynakman, qahva damlay olmayman.",ping:"pong",sudo:"Siz sudoers ro‘yxatida emassiz. Bu hodisa qayd etiladi (hazil).",rm:"Yaxshi urinish. Bu yerda hech narsa o‘chmaydi."},
+en:{help:"about       about me\ncontact     contact\nprojects    projects page\nposts       posts page\njoke        developer joke\ncoffee      coffee\nping        is the server alive\ndate        today’s date\nsudo        ask for permission\nrm -rf /    try it\nclear       clear the screen",
+joke:"Never do a 6-minute job by hand.\nSpend 5 hours automating it.",coffee:"418: I’m a teapot, I can’t brew coffee.",ping:"pong",sudo:"You are not in the sudoers file. This incident will be reported (just kidding).",rm:"Nice try. Nothing gets deleted here."}};
+function fun(x){
+  const f=FUN[lang],k=x==="rm -rf /"?"rm":x;
+  if(x==="date")return[new Date().toLocaleDateString("en-GB")];
+  if(x==="sudo hire me")return["[sudo] OK → ",link("Telegram","https://t.me/mmVohid")];
+  return[Object.hasOwn(f,k)?f[k]:L[lang].un];
+}
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const link=(text,href)=>{const a=document.createElement("a");a.textContent=text;a.href=href;return a};
 function answer(i){
@@ -93,7 +106,8 @@ $("in").onkeydown=e=>{
   if(!x)return;
   if(i>-1){tab=i;draw()}
   else if(Object.hasOwn(PAGES,x))location.href=PAGES[x];
-  else show(x,x==="help"?[[...K,...Object.keys(PAGES)].join(", ")]:x==="sudo hire me"?["[sudo] OK → ",link("Telegram","https://t.me/mmVohid")]:[L[lang].un]);
+  else if(x==="clear"){timers.forEach(clearTimeout);$("o").textContent=""}
+  else show(x,fun(x));
 };
 $("lg").onclick=()=>{lang=lang==="uz"?"en":"uz";store("lang",lang);draw()};
 $("th").onclick=()=>{theme=theme==="dark"?"light":"dark";store("theme",theme);draw()};
